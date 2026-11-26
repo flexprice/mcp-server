@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod";
+import { ClosedEnum } from "../types/enums.js";
 import {
   AddAddonToSubscriptionRequest,
   AddAddonToSubscriptionRequest$zodSchema,
@@ -51,7 +52,10 @@ import {
   PaymentBehavior,
   PaymentBehavior$zodSchema,
 } from "./paymentbehavior.js";
-import { PaymentTerms, PaymentTerms$zodSchema } from "./paymentterms.js";
+import {
+  PaymentTermsType,
+  PaymentTermsType$zodSchema,
+} from "./paymenttermstype.js";
 import {
   ProrationBehavior,
   ProrationBehavior$zodSchema,
@@ -80,6 +84,45 @@ import {
   TaxRateOverride,
   TaxRateOverride$zodSchema,
 } from "./taxrateoverride.js";
+
+/**
+ * Deprecated: use payment_terms_type and payment_terms_days. "<days> NET" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
+export const CreateSubscriptionRequestPaymentTerms = {
+  FifteenNET: "15 NET",
+  ThirtyNET: "30 NET",
+  FortyFiveNET: "45 NET",
+  SixtyNET: "60 NET",
+  SeventyFiveNET: "75 NET",
+  NinetyNET: "90 NET",
+  DueOnReceipt: "DUE_ON_RECEIPT",
+  EndOfMonth: "END_OF_MONTH",
+  EndOfNextMonth: "END_OF_NEXT_MONTH",
+} as const;
+/**
+ * Deprecated: use payment_terms_type and payment_terms_days. "<days> NET" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
+export type CreateSubscriptionRequestPaymentTerms = ClosedEnum<
+  typeof CreateSubscriptionRequestPaymentTerms
+>;
+
+export const CreateSubscriptionRequestPaymentTerms$zodSchema = z.enum([
+  "15 NET",
+  "30 NET",
+  "45 NET",
+  "60 NET",
+  "75 NET",
+  "90 NET",
+  "DUE_ON_RECEIPT",
+  "END_OF_MONTH",
+  "END_OF_NEXT_MONTH",
+]).describe(
+  "Deprecated: use payment_terms_type and payment_terms_days. \"<days> NET\" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.",
+);
 
 export type CreateSubscriptionRequest = {
   addons?: Array<AddAddonToSubscriptionRequest> | undefined;
@@ -114,7 +157,9 @@ export type CreateSubscriptionRequest = {
   override_entitlements?: Array<OverrideEntitlementRequest> | undefined;
   override_line_items?: Array<OverrideLineItemRequest> | undefined;
   payment_behavior?: PaymentBehavior | undefined;
-  payment_terms?: PaymentTerms | undefined;
+  payment_terms?: CreateSubscriptionRequestPaymentTerms | undefined;
+  payment_terms_days?: number | undefined;
+  payment_terms_type?: PaymentTermsType | undefined;
   phases?: Array<SubscriptionPhaseCreateRequest> | undefined;
   plan_id: string;
   proration_behavior?: ProrationBehavior | undefined;
@@ -194,7 +239,13 @@ export const CreateSubscriptionRequest$zodSchema: z.ZodType<
       "OverrideLineItems overrides specific plan prices for this subscription.",
     ),
   payment_behavior: PaymentBehavior$zodSchema.optional(),
-  payment_terms: PaymentTerms$zodSchema.optional(),
+  payment_terms: CreateSubscriptionRequestPaymentTerms$zodSchema.optional(),
+  payment_terms_days: z.int().optional().describe(
+    "PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.",
+  ),
+  payment_terms_type: PaymentTermsType$zodSchema.optional().describe(
+    "DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.",
+  ),
   phases: z.array(SubscriptionPhaseCreateRequest$zodSchema).optional(),
   plan_id: z.string(),
   proration_behavior: ProrationBehavior$zodSchema.optional(),

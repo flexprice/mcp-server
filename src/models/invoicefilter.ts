@@ -122,7 +122,7 @@ export const InvoiceFilter$zodSchema: z.ZodType<InvoiceFilter> = z.object({
     "period_start_lte filters invoices with period_start <= value",
   ),
   skip_line_items: z.boolean().optional().describe(
-    "SkipLineItems if true, will not include line items in the response",
+    "SkipLineItems if true, will not include line items in the response.\nPages that include line items are limited to MaxInvoiceListLimitWithLineItems invoices.",
   ),
   sort: z.array(SortCondition$zodSchema).optional(),
   start_time: z.iso.datetime({ offset: true }).optional(),

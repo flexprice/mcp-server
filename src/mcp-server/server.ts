@@ -122,7 +122,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "Flexprice",
-    version: "2.1.51",
+    version: "2.1.52",
   });
 
   const getClient = deps.getSDK || (() =>

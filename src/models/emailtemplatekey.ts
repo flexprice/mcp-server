@@ -7,9 +7,11 @@ import { ClosedEnum } from "../types/enums.js";
 
 export const EmailTemplateKey = {
   InvoiceFinalized: "invoice_finalized",
+  InvoicePaymentReminder: "invoice_payment_reminder",
 } as const;
 export type EmailTemplateKey = ClosedEnum<typeof EmailTemplateKey>;
 
 export const EmailTemplateKey$zodSchema = z.enum([
   "invoice_finalized",
+  "invoice_payment_reminder",
 ]);

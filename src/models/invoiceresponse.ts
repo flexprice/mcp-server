@@ -32,6 +32,10 @@ import {
 } from "./invoicesourcetype.js";
 import { InvoiceStatus, InvoiceStatus$zodSchema } from "./invoicestatus.js";
 import { InvoiceType, InvoiceType$zodSchema } from "./invoicetype.js";
+import {
+  LinkedWalletTransaction,
+  LinkedWalletTransaction$zodSchema,
+} from "./linkedwallettransaction.js";
 import { PaymentStatus, PaymentStatus$zodSchema } from "./paymentstatus.js";
 import { Status, Status$zodSchema } from "./status.js";
 import {
@@ -83,6 +87,7 @@ export type InvoiceResponse = {
   issue_date?: string | undefined;
   last_computed_at?: string | undefined;
   line_items?: Array<InvoiceLineItemResponse> | undefined;
+  linked_wallet_transactions?: Array<LinkedWalletTransaction> | undefined;
   metadata?: { [k: string]: string } | undefined;
   overpaid_amount?: string | undefined;
   paid_at?: string | undefined;
@@ -137,7 +142,7 @@ export const InvoiceResponse$zodSchema: z.ZodType<InvoiceResponse> = z.object({
   billing_sequence: z.int().optional().describe(
     "billing_sequence is the sequential number indicating the billing cycle for subscription invoices",
   ),
-  checkout_session: CheckoutSessionResponse$zodSchema.optional(),
+  checkout_session: z.lazy(() => CheckoutSessionResponse$zodSchema).optional(),
   coupon_applications: z.array(CouponApplicationResponse$zodSchema).optional()
     .describe(
       "coupon_applications contains the coupon applications associated with this invoice (overrides embedded field)",
@@ -197,6 +202,10 @@ export const InvoiceResponse$zodSchema: z.ZodType<InvoiceResponse> = z.object({
   line_items: z.array(InvoiceLineItemResponse$zodSchema).optional().describe(
     "line_items contains the individual items that make up this invoice (overrides embedded field)",
   ),
+  linked_wallet_transactions: z.array(LinkedWalletTransaction$zodSchema)
+    .optional().describe(
+      "linked_wallet_transactions are the wallet credits this invoice pays for; pending ones are released when it is paid",
+    ),
   metadata: z.record(z.string(), z.string()).optional(),
   overpaid_amount: z.string().optional().describe(
     "overpaid_amount is the amount overpaid if payment_status is OVERPAID (amount_paid - total)",

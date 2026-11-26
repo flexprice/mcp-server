@@ -3,14 +3,26 @@
  */
 
 import * as z from "zod";
+import {
+  InstrumentDetails,
+  InstrumentDetails$zodSchema,
+} from "./instrumentdetails.js";
+import {
+  PaymentAttemptError,
+  PaymentAttemptError$zodSchema,
+} from "./paymentattempterror.js";
+import { PaymentStatus, PaymentStatus$zodSchema } from "./paymentstatus.js";
 
 export type WebhookDtoPaymentAttempt = {
   attempt_number?: number | undefined;
   created_at?: string | undefined;
+  error?: PaymentAttemptError | undefined;
   error_message?: string | undefined;
   gateway_attempt_id?: string | undefined;
   id?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
+  payment_method?: InstrumentDetails | undefined;
+  payment_status?: PaymentStatus | undefined;
 };
 
 export const WebhookDtoPaymentAttempt$zodSchema: z.ZodType<
@@ -18,8 +30,11 @@ export const WebhookDtoPaymentAttempt$zodSchema: z.ZodType<
 > = z.object({
   attempt_number: z.int().optional(),
   created_at: z.iso.datetime({ offset: true }).optional(),
+  error: PaymentAttemptError$zodSchema.optional(),
   error_message: z.string().optional(),
   gateway_attempt_id: z.string().optional(),
   id: z.string().optional(),
   metadata: z.record(z.string(), z.string()).optional(),
+  payment_method: InstrumentDetails$zodSchema.optional(),
+  payment_status: PaymentStatus$zodSchema.optional(),
 });

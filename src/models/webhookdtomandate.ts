@@ -3,6 +3,8 @@
  */
 
 import * as z from "zod";
+import { BankDetails, BankDetails$zodSchema } from "./bankdetails.js";
+import { CardDetails, CardDetails$zodSchema } from "./carddetails.js";
 import {
   PaymentGatewayType,
   PaymentGatewayType$zodSchema,
@@ -11,22 +13,11 @@ import {
   PaymentMethodType,
   PaymentMethodType$zodSchema,
 } from "./paymentmethodtype.js";
-import {
-  WebhookDtoMandateBankAccount,
-  WebhookDtoMandateBankAccount$zodSchema,
-} from "./webhookdtomandatebankaccount.js";
-import {
-  WebhookDtoMandateCard,
-  WebhookDtoMandateCard$zodSchema,
-} from "./webhookdtomandatecard.js";
-import {
-  WebhookDtoMandateUPI,
-  WebhookDtoMandateUPI$zodSchema,
-} from "./webhookdtomandateupi.js";
+import { UPIDetails, UPIDetails$zodSchema } from "./upidetails.js";
 
 export type WebhookDtoMandate = {
-  bank_account?: WebhookDtoMandateBankAccount | undefined;
-  card?: WebhookDtoMandateCard | undefined;
+  bank_account?: BankDetails | undefined;
+  card?: CardDetails | undefined;
   currency?: string | undefined;
   customer_id?: string | undefined;
   expires_at?: string | undefined;
@@ -38,13 +29,13 @@ export type WebhookDtoMandate = {
   setup_intent_id?: string | undefined;
   status?: string | undefined;
   type?: PaymentMethodType | undefined;
-  upi?: WebhookDtoMandateUPI | undefined;
+  upi?: UPIDetails | undefined;
 };
 
 export const WebhookDtoMandate$zodSchema: z.ZodType<WebhookDtoMandate> = z
   .object({
-    bank_account: WebhookDtoMandateBankAccount$zodSchema.optional(),
-    card: WebhookDtoMandateCard$zodSchema.optional(),
+    bank_account: BankDetails$zodSchema.optional(),
+    card: CardDetails$zodSchema.optional(),
     currency: z.string().optional(),
     customer_id: z.string().optional(),
     expires_at: z.iso.datetime({ offset: true }).optional(),
@@ -56,5 +47,5 @@ export const WebhookDtoMandate$zodSchema: z.ZodType<WebhookDtoMandate> = z
     setup_intent_id: z.string().optional(),
     status: z.string().optional(),
     type: PaymentMethodType$zodSchema.optional(),
-    upi: WebhookDtoMandateUPI$zodSchema.optional(),
+    upi: UPIDetails$zodSchema.optional(),
   });

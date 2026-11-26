@@ -3,11 +3,13 @@
  */
 
 import * as z from "zod";
+import { EmailType, EmailType$zodSchema } from "./emailtype.js";
 
 export type CustomerContactPerson = {
   department?: string | undefined;
   designation?: string | undefined;
   email?: string | undefined;
+  email_types?: Array<EmailType> | undefined;
   first_name: string;
   id?: string | undefined;
   is_primary?: boolean | undefined;
@@ -21,6 +23,9 @@ export const CustomerContactPerson$zodSchema: z.ZodType<CustomerContactPerson> =
     department: z.string().optional(),
     designation: z.string().optional(),
     email: z.string().optional(),
+    email_types: z.array(EmailType$zodSchema).optional().describe(
+      "email_types are the emails this person receives in place of the customer email, e.g. [\"invoice\"]",
+    ),
     first_name: z.string(),
     id: z.string().optional(),
     is_primary: z.boolean().optional(),

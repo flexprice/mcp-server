@@ -4,6 +4,10 @@
 
 import * as z from "zod";
 import {
+  PaymentTermsType,
+  PaymentTermsType$zodSchema,
+} from "./paymenttermstype.js";
+import {
   ProrationBehavior,
   ProrationBehavior$zodSchema,
 } from "./prorationbehavior.js";
@@ -20,6 +24,8 @@ export type UpdateSubscriptionRequest = {
   cancel_at?: string | undefined;
   cancel_at_period_end?: boolean | undefined;
   parent_subscription_id?: string | undefined;
+  payment_terms_days?: number | undefined;
+  payment_terms_type?: PaymentTermsType | undefined;
   proration_behavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   status?: SubscriptionStatus | undefined;
@@ -34,6 +40,12 @@ export const UpdateSubscriptionRequest$zodSchema: z.ZodType<
   ),
   parent_subscription_id: z.string().optional().describe(
     "ParentSubscriptionID sets or clears the parent subscription. Omit to leave unchanged; send \"\" to clear.",
+  ),
+  payment_terms_days: z.int().optional().describe(
+    "PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.",
+  ),
+  payment_terms_type: PaymentTermsType$zodSchema.optional().describe(
+    "DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.",
   ),
   proration_behavior: ProrationBehavior$zodSchema.optional(),
   settings: SettingsOverride$zodSchema.optional(),

@@ -17,13 +17,22 @@ import {
   EntityCreationResult,
   EntityCreationResult$zodSchema,
 } from "./entitycreationresult.js";
+import {
+  InvoiceResponse,
+  InvoiceResponse$zodSchema,
+} from "./invoiceresponse.js";
 import { PaymentAction, PaymentAction$zodSchema } from "./paymentaction.js";
+import {
+  PaymentResponse,
+  PaymentResponse$zodSchema,
+} from "./paymentresponse.js";
 
 export type CheckoutSessionResponse = {
   action?: CheckoutAction | undefined;
   cancel_url?: string | undefined;
   cancelled_at?: string | undefined;
   checkout_invoice_id?: string | undefined;
+  checkout_payment?: PaymentResponse | undefined;
   checkout_payment_id?: string | undefined;
   checkout_status?: CheckoutStatus | undefined;
   completed_at?: string | undefined;
@@ -35,6 +44,7 @@ export type CheckoutSessionResponse = {
   failure_url?: string | undefined;
   id?: string | undefined;
   idempotency_key?: string | undefined;
+  invoice?: InvoiceResponse | undefined;
   metadata?: { [k: string]: string } | undefined;
   next_poll_after_ms?: number | undefined;
   payment?: CheckoutPaymentBlock | undefined;
@@ -53,6 +63,7 @@ export const CheckoutSessionResponse$zodSchema: z.ZodType<
   cancel_url: z.string().optional(),
   cancelled_at: z.iso.datetime({ offset: true }).optional(),
   checkout_invoice_id: z.string().optional(),
+  checkout_payment: PaymentResponse$zodSchema.optional(),
   checkout_payment_id: z.string().optional(),
   checkout_status: CheckoutStatus$zodSchema.optional(),
   completed_at: z.iso.datetime({ offset: true }).optional(),
@@ -64,6 +75,7 @@ export const CheckoutSessionResponse$zodSchema: z.ZodType<
   failure_url: z.string().optional(),
   id: z.string().optional(),
   idempotency_key: z.string().optional(),
+  invoice: z.lazy(() => InvoiceResponse$zodSchema).optional(),
   metadata: z.record(z.string(), z.string()).optional(),
   next_poll_after_ms: z.int().optional().describe(
     "NextPollAfterMs is how long a client should wait before reading again.\nZero means stop — either the session is terminal, or this response did not\ncome from a polling read.",

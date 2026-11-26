@@ -3,6 +3,8 @@
  */
 
 import * as z from "zod";
+import { BankDetails, BankDetails$zodSchema } from "./bankdetails.js";
+import { CardDetails, CardDetails$zodSchema } from "./carddetails.js";
 import {
   PaymentGatewayType,
   PaymentGatewayType$zodSchema,
@@ -16,26 +18,15 @@ import {
   PaymentMethodType$zodSchema,
 } from "./paymentmethodtype.js";
 import {
-  SavedBankAccountDetails,
-  SavedBankAccountDetails$zodSchema,
-} from "./savedbankaccountdetails.js";
-import {
-  SavedCardDetails,
-  SavedCardDetails$zodSchema,
-} from "./savedcarddetails.js";
-import {
   SavedRecurringPaymentDetails,
   SavedRecurringPaymentDetails$zodSchema,
 } from "./savedrecurringpaymentdetails.js";
-import {
-  SavedUPIDetails,
-  SavedUPIDetails$zodSchema,
-} from "./savedupidetails.js";
+import { UPIDetails, UPIDetails$zodSchema } from "./upidetails.js";
 
 export type SavedPaymentMethod = {
-  bank_account?: SavedBankAccountDetails | undefined;
+  bank_account?: BankDetails | undefined;
   can_auto_charge?: boolean | undefined;
-  card?: SavedCardDetails | undefined;
+  card?: CardDetails | undefined;
   id?: string | undefined;
   instantly_chargeable?: boolean | undefined;
   is_default?: boolean | undefined;
@@ -43,16 +34,16 @@ export type SavedPaymentMethod = {
   recurring?: SavedRecurringPaymentDetails | undefined;
   status?: PaymentMethodStatus | undefined;
   type?: PaymentMethodType | undefined;
-  upi?: SavedUPIDetails | undefined;
+  upi?: UPIDetails | undefined;
 };
 
 export const SavedPaymentMethod$zodSchema: z.ZodType<SavedPaymentMethod> = z
   .object({
-    bank_account: SavedBankAccountDetails$zodSchema.optional(),
+    bank_account: BankDetails$zodSchema.optional(),
     can_auto_charge: z.boolean().optional().describe(
       "Capability, not permission: could this be charged with nobody present.\nTrue for any active Chargebee or Stripe card (both vault off-session by\nconstruction); false for a Razorpay token without a mandate.",
     ),
-    card: SavedCardDetails$zodSchema.optional(),
+    card: CardDetails$zodSchema.optional(),
     id: z.string().optional(),
     instantly_chargeable: z.boolean().optional(),
     is_default: z.boolean().optional().describe(
@@ -62,5 +53,5 @@ export const SavedPaymentMethod$zodSchema: z.ZodType<SavedPaymentMethod> = z
     recurring: SavedRecurringPaymentDetails$zodSchema.optional(),
     status: PaymentMethodStatus$zodSchema.optional(),
     type: PaymentMethodType$zodSchema.optional(),
-    upi: SavedUPIDetails$zodSchema.optional(),
+    upi: UPIDetails$zodSchema.optional(),
   });

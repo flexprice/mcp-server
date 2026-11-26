@@ -4,7 +4,7 @@
 
 import * as z from "zod";
 
-export type SavedBankAccountDetails = {
+export type BankDetails = {
   account_type?: string | undefined;
   auth_type?: string | undefined;
   bank?: string | undefined;
@@ -12,9 +12,7 @@ export type SavedBankAccountDetails = {
   last4?: string | undefined;
 };
 
-export const SavedBankAccountDetails$zodSchema: z.ZodType<
-  SavedBankAccountDetails
-> = z.object({
+export const BankDetails$zodSchema: z.ZodType<BankDetails> = z.object({
   account_type: z.string().optional(),
   auth_type: z.string().optional(),
   bank: z.string().optional(),

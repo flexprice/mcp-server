@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod";
+import { ClosedEnum } from "../types/enums.js";
 import {
   AggregatedFeature,
   AggregatedFeature$zodSchema,
@@ -39,7 +40,10 @@ import {
   LineItemGrouping$zodSchema,
 } from "./lineitemgrouping.js";
 import { PauseStatus, PauseStatus$zodSchema } from "./pausestatus.js";
-import { PaymentTerms, PaymentTerms$zodSchema } from "./paymentterms.js";
+import {
+  PaymentTermsType,
+  PaymentTermsType$zodSchema,
+} from "./paymenttermstype.js";
 import { PlanResponse, PlanResponse$zodSchema } from "./planresponse.js";
 import {
   ProrationBehavior,
@@ -70,6 +74,45 @@ import {
   SubscriptionType,
   SubscriptionType$zodSchema,
 } from "./subscriptiontype.js";
+
+/**
+ * Deprecated: use payment_terms_type and payment_terms_days. "<days> NET" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
+export const SubscriptionResponsePaymentTerms = {
+  FifteenNET: "15 NET",
+  ThirtyNET: "30 NET",
+  FortyFiveNET: "45 NET",
+  SixtyNET: "60 NET",
+  SeventyFiveNET: "75 NET",
+  NinetyNET: "90 NET",
+  DueOnReceipt: "DUE_ON_RECEIPT",
+  EndOfMonth: "END_OF_MONTH",
+  EndOfNextMonth: "END_OF_NEXT_MONTH",
+} as const;
+/**
+ * Deprecated: use payment_terms_type and payment_terms_days. "<days> NET" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
+export type SubscriptionResponsePaymentTerms = ClosedEnum<
+  typeof SubscriptionResponsePaymentTerms
+>;
+
+export const SubscriptionResponsePaymentTerms$zodSchema = z.enum([
+  "15 NET",
+  "30 NET",
+  "45 NET",
+  "60 NET",
+  "75 NET",
+  "90 NET",
+  "DUE_ON_RECEIPT",
+  "END_OF_MONTH",
+  "END_OF_NEXT_MONTH",
+]).describe(
+  "Deprecated: use payment_terms_type and payment_terms_days. \"<days> NET\" (days 1–365), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.",
+);
 
 export type SubscriptionResponse = {
   active_pause_id?: string | undefined;
@@ -113,7 +156,9 @@ export type SubscriptionResponse = {
   pause_status?: PauseStatus | undefined;
   pauses?: Array<SubscriptionSubscriptionPause> | undefined;
   payment_behavior?: string | undefined;
-  payment_terms?: PaymentTerms | undefined;
+  payment_terms?: SubscriptionResponsePaymentTerms | undefined;
+  payment_terms_days?: number | undefined;
+  payment_terms_type?: PaymentTermsType | undefined;
   phases?: Array<SubscriptionPhaseResponse> | undefined;
   plan?: PlanResponse | undefined;
   plan_id?: string | undefined;
@@ -159,7 +204,8 @@ export const SubscriptionResponse$zodSchema: z.ZodType<SubscriptionResponse> = z
     cancelled_at: z.iso.datetime({ offset: true }).optional().describe(
       "CanceledAt is the date the subscription was canceled",
     ),
-    checkout_session: CheckoutSessionResponse$zodSchema.optional(),
+    checkout_session: z.lazy(() => CheckoutSessionResponse$zodSchema)
+      .optional(),
     collection_method: z.string().optional().describe(
       "CollectionMethod determines how invoices are collected",
     ),
@@ -231,7 +277,13 @@ export const SubscriptionResponse$zodSchema: z.ZodType<SubscriptionResponse> = z
     payment_behavior: z.string().optional().describe(
       "PaymentBehavior determines how subscription payments are handled",
     ),
-    payment_terms: PaymentTerms$zodSchema.optional(),
+    payment_terms: SubscriptionResponsePaymentTerms$zodSchema.optional(),
+    payment_terms_days: z.int().optional().describe(
+      "PaymentTermsDays is the days after the issue date an invoice falls due; only with DAYS.",
+    ),
+    payment_terms_type: PaymentTermsType$zodSchema.optional().describe(
+      "DAYS (due payment_terms_days after the issue date), DUE_ON_RECEIPT, END_OF_MONTH or END_OF_NEXT_MONTH.",
+    ),
     phases: z.array(SubscriptionPhaseResponse$zodSchema).optional().describe(
       "Phases are the subscription phases for this subscription",
     ),

@@ -3,22 +3,11 @@
  */
 
 import * as z from "zod";
-import { DurationUnit, DurationUnit$zodSchema } from "./durationunit.js";
-
-export type AutoTopupDuration = {
-  unit?: DurationUnit | undefined;
-  value?: number | undefined;
-};
-
-export const AutoTopupDuration$zodSchema: z.ZodType<AutoTopupDuration> = z
-  .object({
-    unit: DurationUnit$zodSchema.optional(),
-    value: z.int().optional(),
-  });
+import { Duration, Duration$zodSchema } from "./duration.js";
 
 export type AutoTopup = {
   amount?: string | undefined;
-  cooldown?: AutoTopupDuration | undefined;
+  cooldown?: Duration | undefined;
   enabled?: boolean | undefined;
   invoicing?: boolean | undefined;
   threshold?: string | undefined;
@@ -26,7 +15,7 @@ export type AutoTopup = {
 
 export const AutoTopup$zodSchema: z.ZodType<AutoTopup> = z.object({
   amount: z.string().optional(),
-  cooldown: z.lazy(() => AutoTopupDuration$zodSchema).optional(),
+  cooldown: Duration$zodSchema.optional(),
   enabled: z.boolean().optional(),
   invoicing: z.boolean().optional(),
   threshold: z.string().optional(),
