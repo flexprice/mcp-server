@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Pause subscription
  *
  * @remarks
- * Use when a customer stops temporarily. Pauses an active subscription now: usage and arrear fixed charges up to the pause are billed on a closing invoice, and every paused period after it gets a $0 skipped invoice.
+ * Use when a customer stops temporarily. Pauses an active subscription now without raising an invoice.
  */
 export function subscriptionsPauseSubscription(
   client$: FlexpriceCore,

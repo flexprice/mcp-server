@@ -15,7 +15,7 @@ export const tool$subscriptionsResumeSubscription: ToolDefinition<typeof args> =
     name: "resume-subscription",
     description: `Resume subscription
 
-Use when a paused customer comes back. Resumes a paused subscription now on its existing billing anchor: the first period runs from the resume to the next billing date and its advance charges are invoiced at once.`,
+Use when a paused customer comes back. Resumes a paused subscription now without raising an invoice: its scheduled cancellation is removed and the period's invoice is billed at the period end.`,
     scopes: ["write"],
     annotations: {
       "title": "",

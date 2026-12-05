@@ -9,10 +9,11 @@ import {
 } from "./prorationbehavior.js";
 
 /**
- * Pauses an active subscription now. Usage and arrear fixed charges up to the pause are billed on a closing invoice.
+ * Pauses an active subscription now. No invoice is raised: the period keeps its one invoice, billed at the period end or at the cancellation. Usage is billed for the time the subscription was active, and fixed charges for the paused days follow proration_behavior.
  */
 export type PauseSubscriptionRequest = {
   metadata?: { [k: string]: string } | undefined;
+  pause_grace_period_days?: number | undefined;
   proration_behavior?: ProrationBehavior | undefined;
   reason?: string | undefined;
 };
@@ -23,10 +24,13 @@ export const PauseSubscriptionRequest$zodSchema: z.ZodType<
   metadata: z.record(z.string(), z.string()).optional().describe(
     "Metadata stored on the pause\n@Example {\"requested_by\": \"customer\", \"channel\": \"support_ticket\"}",
   ),
+  pause_grace_period_days: z.int().optional().describe(
+    "PauseGracePeriodDays cancels the subscription if it is not resumed within these days.\n@Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.\n@Example 15",
+  ),
   proration_behavior: ProrationBehavior$zodSchema.optional(),
   reason: z.string().optional().describe(
     "Reason for pausing the subscription\n@Description Optional reason for the pause. Maximum 255 characters\n@Example \"Customer requested temporary suspension\"",
   ),
 }).describe(
-  "Pauses an active subscription now. Usage and arrear fixed charges up to the pause are billed on a closing invoice.",
+  "Pauses an active subscription now. No invoice is raised: the period keeps its one invoice, billed at the period end or at the cancellation. Usage is billed for the time the subscription was active, and fixed charges for the paused days follow proration_behavior.",
 );

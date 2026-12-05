@@ -5,6 +5,10 @@
 import * as z from "zod";
 import { PauseMode, PauseMode$zodSchema } from "./pausemode.js";
 import { PauseStatus, PauseStatus$zodSchema } from "./pausestatus.js";
+import {
+  ProrationBehavior,
+  ProrationBehavior$zodSchema,
+} from "./prorationbehavior.js";
 import { ResumeMode, ResumeMode$zodSchema } from "./resumemode.js";
 import { Status, Status$zodSchema } from "./status.js";
 
@@ -20,6 +24,8 @@ export type SubscriptionSubscriptionPause = {
   pause_mode?: PauseMode | undefined;
   pause_start?: string | undefined;
   pause_status?: PauseStatus | undefined;
+  proration_behavior?: ProrationBehavior | undefined;
+  proration_credit_applied?: boolean | undefined;
   reason?: string | undefined;
   resume_mode?: ResumeMode | undefined;
   resumed_at?: string | undefined;
@@ -56,6 +62,10 @@ export const SubscriptionSubscriptionPause$zodSchema: z.ZodType<
     "PauseStart is when the pause actually started",
   ),
   pause_status: PauseStatus$zodSchema.optional(),
+  proration_behavior: ProrationBehavior$zodSchema.optional(),
+  proration_credit_applied: z.boolean().optional().describe(
+    "ProrationCreditApplied is set once this pause's paused share of advance fixed charges is credited.",
+  ),
   reason: z.string().optional().describe("Reason is the reason for pausing"),
   resume_mode: ResumeMode$zodSchema.optional(),
   resumed_at: z.iso.datetime({ offset: true }).optional().describe(

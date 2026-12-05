@@ -3,17 +3,12 @@
  */
 
 import * as z from "zod";
-import {
-  ProrationBehavior,
-  ProrationBehavior$zodSchema,
-} from "./prorationbehavior.js";
 
 /**
- * Resumes a paused subscription now. The billing anchor is kept, so the first period runs from the resume time to the next billing date.
+ * Resumes a paused subscription now. No invoice is raised: the period's invoice carries on and is billed at the period end.
  */
 export type ResumeSubscriptionRequest = {
   metadata?: { [k: string]: string } | undefined;
-  proration_behavior?: ProrationBehavior | undefined;
 };
 
 export const ResumeSubscriptionRequest$zodSchema: z.ZodType<
@@ -22,7 +17,6 @@ export const ResumeSubscriptionRequest$zodSchema: z.ZodType<
   metadata: z.record(z.string(), z.string()).optional().describe(
     "Metadata merged into the pause\n@Example {\"resumed_by\": \"admin\"}",
   ),
-  proration_behavior: ProrationBehavior$zodSchema.optional(),
 }).describe(
-  "Resumes a paused subscription now. The billing anchor is kept, so the first period runs from the resume time to the next billing date.",
+  "Resumes a paused subscription now. No invoice is raised: the period's invoice carries on and is billed at the period end.",
 );
