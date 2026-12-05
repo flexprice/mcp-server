@@ -1,6 +1,6 @@
 {
   "name": "@flexprice/mcp-server",
-  "version": "2.1.53",
+  "version": "2.1.54",
   "author": "flexprice",
   "type": "module",
   "sideEffects": false,
