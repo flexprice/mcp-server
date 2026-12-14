@@ -17,8 +17,8 @@ export const tool$invoicesRecalculateInvoiceV2: ToolDefinition<typeof args> = {
 Recalculates a draft SUBSCRIPTION invoice in-place (replaces line items, reapplies credits/coupons/taxes). Use when subscription or usage data changed before finalizing.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Recalculate draft invoice (v2)",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

@@ -17,7 +17,7 @@ export const tool$customersQueryCustomer: ToolDefinition<typeof args> = {
 Use when listing or searching customers (e.g. admin CRM or reporting). Returns a paginated list; supports filtering and sorting.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Query customers",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

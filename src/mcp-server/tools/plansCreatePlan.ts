@@ -17,7 +17,7 @@ export const tool$plansCreatePlan: ToolDefinition<typeof args> = {
 Use when defining a new pricing plan (e.g. Free, Pro, Enterprise). Attach prices and entitlements; customers subscribe to plans.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Create plan",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

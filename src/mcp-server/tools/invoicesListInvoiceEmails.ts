@@ -17,7 +17,7 @@ export const tool$invoicesListInvoiceEmails: ToolDefinition<typeof args> = {
 Use when showing which emails were sent for an invoice and whether each was delivered. Newest first.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "List invoice emails",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

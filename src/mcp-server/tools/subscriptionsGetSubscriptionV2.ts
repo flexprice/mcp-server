@@ -18,7 +18,7 @@ export const tool$subscriptionsGetSubscriptionV2: ToolDefinition<typeof args> =
 Use when you need a subscription with related data (line items, prices, plan). Supports expand for detailed payloads without extra round-trips.`,
     scopes: ["read"],
     annotations: {
-      "title": "",
+      "title": "Get subscription (V2)",
       "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false,

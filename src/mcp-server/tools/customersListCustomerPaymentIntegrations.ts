@@ -19,7 +19,7 @@ export const tool$customersListCustomerPaymentIntegrations: ToolDefinition<
 Use to learn which connected gateways can serve this customer and what each can do: check out, auto-charge, list methods, add a method (with the method types it sets up, e.g. enach for Razorpay), set a default.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "List customer payment integrations",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -19,8 +19,8 @@ export const tool$subscriptionsExecuteSubscriptionChange: ToolDefinition<
 Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Execute subscription plan change",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

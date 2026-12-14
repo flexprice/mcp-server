@@ -18,8 +18,8 @@ export const tool$subscriptionsPauseSubscription: ToolDefinition<typeof args> =
 Use when a customer stops temporarily. Pauses an active subscription now without raising an invoice.`,
     scopes: ["write"],
     annotations: {
-      "title": "",
-      "destructiveHint": false,
+      "title": "Pause subscription",
+      "destructiveHint": true,
       "idempotentHint": false,
       "openWorldHint": false,
       "readOnlyHint": false,

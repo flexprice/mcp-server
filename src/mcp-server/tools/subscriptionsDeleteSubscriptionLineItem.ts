@@ -19,7 +19,7 @@ export const tool$subscriptionsDeleteSubscriptionLineItem: ToolDefinition<
 Use when removing a charge or seat from a subscription (e.g. downgrade). Line item ends; retained for history but no longer billed.`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Delete subscription line item",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

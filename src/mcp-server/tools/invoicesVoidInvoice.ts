@@ -17,8 +17,8 @@ export const tool$invoicesVoidInvoice: ToolDefinition<typeof args> = {
 Use when cancelling an invoice (e.g. order cancelled or duplicate). Only unpaid invoices can be voided.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Void invoice",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

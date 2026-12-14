@@ -19,8 +19,8 @@ export const tool$subscriptionsCancelSubscriptionSchedule: ToolDefinition<
 Use when cancelling a scheduled change (e.g. customer changed mind). Identify by schedule ID in path or by subscription ID + schedule type in body.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Cancel subscription schedule",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

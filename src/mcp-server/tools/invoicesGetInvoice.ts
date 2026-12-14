@@ -17,7 +17,7 @@ export const tool$invoicesGetInvoice: ToolDefinition<typeof args> = {
 Use when loading an invoice for display or editing (e.g. portal or reconciliation). Supports group_by for usage breakdown and force_runtime_recalculation.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get invoice",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

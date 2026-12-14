@@ -17,29 +17,64 @@ import {
   MCPToolAnnotationFilter,
   registerDynamicTools,
 } from "./tools.js";
+import { tool$addonsCreateAddon } from "./tools/addonsCreateAddon.js";
+import { tool$addonsDeleteAddon } from "./tools/addonsDeleteAddon.js";
+import { tool$addonsGetAddon } from "./tools/addonsGetAddon.js";
+import { tool$addonsGetAddonByLookupKey } from "./tools/addonsGetAddonByLookupKey.js";
+import { tool$addonsQueryAddon } from "./tools/addonsQueryAddon.js";
+import { tool$addonsSyncAddonPrices } from "./tools/addonsSyncAddonPrices.js";
+import { tool$addonsUpdateAddon } from "./tools/addonsUpdateAddon.js";
+import { tool$creditGrantsCreateCreditGrant } from "./tools/creditGrantsCreateCreditGrant.js";
+import { tool$creditGrantsDeleteCreditGrant } from "./tools/creditGrantsDeleteCreditGrant.js";
+import { tool$creditGrantsGetAddonCreditGrants } from "./tools/creditGrantsGetAddonCreditGrants.js";
+import { tool$creditGrantsGetCreditGrant } from "./tools/creditGrantsGetCreditGrant.js";
+import { tool$creditGrantsGetPlanCreditGrants } from "./tools/creditGrantsGetPlanCreditGrants.js";
+import { tool$creditGrantsUpdateCreditGrant } from "./tools/creditGrantsUpdateCreditGrant.js";
+import { tool$customersChangeCustomerBillingEntity } from "./tools/customersChangeCustomerBillingEntity.js";
 import { tool$customersCreateCustomer } from "./tools/customersCreateCustomer.js";
+import { tool$customersCreateCustomerDeletionRequest } from "./tools/customersCreateCustomerDeletionRequest.js";
 import { tool$customersCreateCustomerPortalSession } from "./tools/customersCreateCustomerPortalSession.js";
 import { tool$customersDeleteCustomer } from "./tools/customersDeleteCustomer.js";
 import { tool$customersGetCustomer } from "./tools/customersGetCustomer.js";
 import { tool$customersGetCustomerByExternalId } from "./tools/customersGetCustomerByExternalId.js";
+import { tool$customersGetCustomerDeletionRequest } from "./tools/customersGetCustomerDeletionRequest.js";
+import { tool$customersGetCustomerDeletionRequestByExternalID } from "./tools/customersGetCustomerDeletionRequestByExternalID.js";
 import { tool$customersGetCustomerEntitlements } from "./tools/customersGetCustomerEntitlements.js";
 import { tool$customersGetCustomerEntitlementsByExternalID } from "./tools/customersGetCustomerEntitlementsByExternalID.js";
 import { tool$customersGetCustomerUpcomingGrants } from "./tools/customersGetCustomerUpcomingGrants.js";
 import { tool$customersGetCustomerUsageSummary } from "./tools/customersGetCustomerUsageSummary.js";
 import { tool$customersGetSubscriptionsForCustomer } from "./tools/customersGetSubscriptionsForCustomer.js";
+import { tool$customersListCustomerDeletionRequests } from "./tools/customersListCustomerDeletionRequests.js";
 import { tool$customersListCustomerPaymentIntegrations } from "./tools/customersListCustomerPaymentIntegrations.js";
 import { tool$customersListCustomerPaymentMethods } from "./tools/customersListCustomerPaymentMethods.js";
 import { tool$customersQueryCustomer } from "./tools/customersQueryCustomer.js";
 import { tool$customersUpdateCustomer } from "./tools/customersUpdateCustomer.js";
+import { tool$entitlementsCreateEntitlement } from "./tools/entitlementsCreateEntitlement.js";
+import { tool$entitlementsCreateEntitlementsBulk } from "./tools/entitlementsCreateEntitlementsBulk.js";
+import { tool$entitlementsDeleteEntitlement } from "./tools/entitlementsDeleteEntitlement.js";
+import { tool$entitlementsGetAddonEntitlements } from "./tools/entitlementsGetAddonEntitlements.js";
+import { tool$entitlementsGetEntitlement } from "./tools/entitlementsGetEntitlement.js";
+import { tool$entitlementsGetPlanEntitlements } from "./tools/entitlementsGetPlanEntitlements.js";
+import { tool$entitlementsQueryEntitlement } from "./tools/entitlementsQueryEntitlement.js";
+import { tool$entitlementsUpdateEntitlement } from "./tools/entitlementsUpdateEntitlement.js";
 import { tool$eventsDeleteEvents } from "./tools/eventsDeleteEvents.js";
 import { tool$eventsGetEvent } from "./tools/eventsGetEvent.js";
+import { tool$eventsGetEventDeletion } from "./tools/eventsGetEventDeletion.js";
 import { tool$eventsGetUsageAnalytics } from "./tools/eventsGetUsageAnalytics.js";
 import { tool$eventsGetUsageByMeter } from "./tools/eventsGetUsageByMeter.js";
 import { tool$eventsGetUsageStatistics } from "./tools/eventsGetUsageStatistics.js";
 import { tool$eventsIngestEvent } from "./tools/eventsIngestEvent.js";
 import { tool$eventsIngestEventsBulk } from "./tools/eventsIngestEventsBulk.js";
+import { tool$eventsListEventDeletions } from "./tools/eventsListEventDeletions.js";
 import { tool$eventsListRawEvents } from "./tools/eventsListRawEvents.js";
+import { tool$eventsRetryEventDeletion } from "./tools/eventsRetryEventDeletion.js";
+import { tool$featuresCloneFeature } from "./tools/featuresCloneFeature.js";
+import { tool$featuresCreateFeature } from "./tools/featuresCreateFeature.js";
+import { tool$featuresDeleteFeature } from "./tools/featuresDeleteFeature.js";
+import { tool$featuresQueryFeature } from "./tools/featuresQueryFeature.js";
+import { tool$featuresUpdateFeature } from "./tools/featuresUpdateFeature.js";
 import { tool$invoicesAttemptInvoicePayment } from "./tools/invoicesAttemptInvoicePayment.js";
+import { tool$invoicesComputeInvoice } from "./tools/invoicesComputeInvoice.js";
 import { tool$invoicesCreateInvoice } from "./tools/invoicesCreateInvoice.js";
 import { tool$invoicesExecuteInvoiceModify } from "./tools/invoicesExecuteInvoiceModify.js";
 import { tool$invoicesFinalizeInvoice } from "./tools/invoicesFinalizeInvoice.js";
@@ -72,6 +107,13 @@ import { tool$pricesGetPriceByLookupKey } from "./tools/pricesGetPriceByLookupKe
 import { tool$pricesGetPriceHistory } from "./tools/pricesGetPriceHistory.js";
 import { tool$pricesQueryPrice } from "./tools/pricesQueryPrice.js";
 import { tool$pricesUpdatePrice } from "./tools/pricesUpdatePrice.js";
+import { tool$priceUnitsCreatePriceUnit } from "./tools/priceUnitsCreatePriceUnit.js";
+import { tool$priceUnitsDeletePriceUnit } from "./tools/priceUnitsDeletePriceUnit.js";
+import { tool$priceUnitsGetPriceUnit } from "./tools/priceUnitsGetPriceUnit.js";
+import { tool$priceUnitsGetPriceUnitByCode } from "./tools/priceUnitsGetPriceUnitByCode.js";
+import { tool$priceUnitsListPriceUnits } from "./tools/priceUnitsListPriceUnits.js";
+import { tool$priceUnitsQueryPriceUnit } from "./tools/priceUnitsQueryPriceUnit.js";
+import { tool$priceUnitsUpdatePriceUnit } from "./tools/priceUnitsUpdatePriceUnit.js";
 import { tool$productsCreateProduct } from "./tools/productsCreateProduct.js";
 import { tool$productsDeleteProduct } from "./tools/productsDeleteProduct.js";
 import { tool$productsGetProduct } from "./tools/productsGetProduct.js";
@@ -85,6 +127,7 @@ import { tool$subscriptionsCancelSubscriptionSchedule } from "./tools/subscripti
 import { tool$subscriptionsCreateSubscription } from "./tools/subscriptionsCreateSubscription.js";
 import { tool$subscriptionsCreateSubscriptionLineItem } from "./tools/subscriptionsCreateSubscriptionLineItem.js";
 import { tool$subscriptionsDeleteSubscriptionLineItem } from "./tools/subscriptionsDeleteSubscriptionLineItem.js";
+import { tool$subscriptionsDraftAndComputeSubscription } from "./tools/subscriptionsDraftAndComputeSubscription.js";
 import { tool$subscriptionsExecuteSubscriptionChange } from "./tools/subscriptionsExecuteSubscriptionChange.js";
 import { tool$subscriptionsExecuteSubscriptionModify } from "./tools/subscriptionsExecuteSubscriptionModify.js";
 import { tool$subscriptionsExecuteSubscriptionPlanChangeV2 } from "./tools/subscriptionsExecuteSubscriptionPlanChangeV2.js";
@@ -108,6 +151,19 @@ import { tool$subscriptionsRemoveSubscriptionAddon } from "./tools/subscriptions
 import { tool$subscriptionsResumeSubscription } from "./tools/subscriptionsResumeSubscription.js";
 import { tool$subscriptionsUpdateSubscription } from "./tools/subscriptionsUpdateSubscription.js";
 import { tool$subscriptionsUpdateSubscriptionLineItem } from "./tools/subscriptionsUpdateSubscriptionLineItem.js";
+import { tool$walletsCreateWallet } from "./tools/walletsCreateWallet.js";
+import { tool$walletsDebitWallet } from "./tools/walletsDebitWallet.js";
+import { tool$walletsGetCustomerWallets } from "./tools/walletsGetCustomerWallets.js";
+import { tool$walletsGetWallet } from "./tools/walletsGetWallet.js";
+import { tool$walletsGetWalletBalance } from "./tools/walletsGetWalletBalance.js";
+import { tool$walletsGetWalletsByCustomerId } from "./tools/walletsGetWalletsByCustomerId.js";
+import { tool$walletsGetWalletTransactions } from "./tools/walletsGetWalletTransactions.js";
+import { tool$walletsQueryWallet } from "./tools/walletsQueryWallet.js";
+import { tool$walletsQueryWalletTransaction } from "./tools/walletsQueryWalletTransaction.js";
+import { tool$walletsTerminateWallet } from "./tools/walletsTerminateWallet.js";
+import { tool$walletsTopUpWallet } from "./tools/walletsTopUpWallet.js";
+import { tool$walletsUpdateWallet } from "./tools/walletsUpdateWallet.js";
+import { FLEXPRICE_INSTRUCTIONS } from "./flexprice-instructions.js";
 
 export function createMCPServer(deps: {
   logger: ConsoleLogger;
@@ -122,8 +178,8 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "Flexprice",
-    version: "2.1.56",
-  });
+    version: "2.1.57",
+  }, { instructions: FLEXPRICE_INSTRUCTIONS });
 
   const getClient = deps.getSDK || (() =>
     new FlexpriceCore({
@@ -167,9 +223,24 @@ export function createMCPServer(deps: {
   const register = { tool, resource, resourceTemplate, prompt };
   void register; // suppress unused warnings
 
+  tool(tool$addonsCreateAddon);
+  tool(tool$addonsGetAddonByLookupKey);
+  tool(tool$addonsQueryAddon);
+  tool(tool$addonsGetAddon);
+  tool(tool$addonsUpdateAddon);
+  tool(tool$addonsDeleteAddon);
+  tool(tool$addonsSyncAddonPrices);
+  tool(tool$creditGrantsGetAddonCreditGrants);
+  tool(tool$creditGrantsCreateCreditGrant);
+  tool(tool$creditGrantsGetCreditGrant);
+  tool(tool$creditGrantsUpdateCreditGrant);
+  tool(tool$creditGrantsDeleteCreditGrant);
+  tool(tool$creditGrantsGetPlanCreditGrants);
   tool(tool$customersUpdateCustomer);
   tool(tool$customersCreateCustomer);
+  tool(tool$customersListCustomerDeletionRequests);
   tool(tool$customersGetCustomerByExternalId);
+  tool(tool$customersGetCustomerDeletionRequestByExternalID);
   tool(tool$customersGetCustomerEntitlementsByExternalID);
   tool(tool$customersGetSubscriptionsForCustomer);
   tool(tool$customersCreateCustomerPortalSession);
@@ -177,18 +248,37 @@ export function createMCPServer(deps: {
   tool(tool$customersGetCustomerUsageSummary);
   tool(tool$customersGetCustomer);
   tool(tool$customersDeleteCustomer);
+  tool(tool$customersChangeCustomerBillingEntity);
+  tool(tool$customersGetCustomerDeletionRequest);
+  tool(tool$customersCreateCustomerDeletionRequest);
   tool(tool$customersGetCustomerEntitlements);
   tool(tool$customersGetCustomerUpcomingGrants);
   tool(tool$customersListCustomerPaymentIntegrations);
   tool(tool$customersListCustomerPaymentMethods);
+  tool(tool$entitlementsGetAddonEntitlements);
+  tool(tool$entitlementsCreateEntitlement);
+  tool(tool$entitlementsCreateEntitlementsBulk);
+  tool(tool$entitlementsQueryEntitlement);
+  tool(tool$entitlementsGetEntitlement);
+  tool(tool$entitlementsUpdateEntitlement);
+  tool(tool$entitlementsDeleteEntitlement);
+  tool(tool$entitlementsGetPlanEntitlements);
   tool(tool$eventsIngestEvent);
   tool(tool$eventsGetUsageAnalytics);
   tool(tool$eventsIngestEventsBulk);
+  tool(tool$eventsListEventDeletions);
   tool(tool$eventsDeleteEvents);
+  tool(tool$eventsGetEventDeletion);
+  tool(tool$eventsRetryEventDeletion);
   tool(tool$eventsGetEvent);
   tool(tool$eventsListRawEvents);
   tool(tool$eventsGetUsageStatistics);
   tool(tool$eventsGetUsageByMeter);
+  tool(tool$featuresCreateFeature);
+  tool(tool$featuresQueryFeature);
+  tool(tool$featuresUpdateFeature);
+  tool(tool$featuresDeleteFeature);
+  tool(tool$featuresCloneFeature);
   tool(tool$invoicesGetCustomerInvoiceSummary);
   tool(tool$invoicesQueryEmail);
   tool(tool$invoicesCreateInvoice);
@@ -197,6 +287,7 @@ export function createMCPServer(deps: {
   tool(tool$invoicesGetInvoice);
   tool(tool$invoicesUpdateInvoice);
   tool(tool$invoicesTriggerInvoiceCommsWebhook);
+  tool(tool$invoicesComputeInvoice);
   tool(tool$invoicesSendInvoiceEmail);
   tool(tool$invoicesListInvoiceEmails);
   tool(tool$invoicesFinalizeInvoice);
@@ -214,6 +305,13 @@ export function createMCPServer(deps: {
   tool(tool$plansDeletePlan);
   tool(tool$plansClonePlan);
   tool(tool$plansSyncPlanPrices);
+  tool(tool$priceUnitsListPriceUnits);
+  tool(tool$priceUnitsCreatePriceUnit);
+  tool(tool$priceUnitsGetPriceUnitByCode);
+  tool(tool$priceUnitsQueryPriceUnit);
+  tool(tool$priceUnitsGetPriceUnit);
+  tool(tool$priceUnitsUpdatePriceUnit);
+  tool(tool$priceUnitsDeletePriceUnit);
   tool(tool$pricesCreatePrice);
   tool(tool$pricesCreatePricesBulk);
   tool(tool$pricesGetPriceByLookupKey);
@@ -239,6 +337,7 @@ export function createMCPServer(deps: {
   tool(tool$subscriptionsGetSubscriptionSchedule);
   tool(tool$subscriptionsCancelSubscriptionSchedule);
   tool(tool$subscriptionsQuerySubscription);
+  tool(tool$subscriptionsDraftAndComputeSubscription);
   tool(tool$subscriptionsGetSubscriptionUsage);
   tool(tool$subscriptionsGetSubscription);
   tool(tool$subscriptionsUpdateSubscription);
@@ -258,6 +357,18 @@ export function createMCPServer(deps: {
   tool(tool$subscriptionsResumeSubscription);
   tool(tool$subscriptionsListSubscriptionSchedules);
   tool(tool$subscriptionsGetSubscriptionV2);
+  tool(tool$walletsGetCustomerWallets);
+  tool(tool$walletsGetWalletsByCustomerId);
+  tool(tool$walletsCreateWallet);
+  tool(tool$walletsQueryWallet);
+  tool(tool$walletsQueryWalletTransaction);
+  tool(tool$walletsGetWallet);
+  tool(tool$walletsUpdateWallet);
+  tool(tool$walletsGetWalletBalance);
+  tool(tool$walletsDebitWallet);
+  tool(tool$walletsTerminateWallet);
+  tool(tool$walletsTopUpWallet);
+  tool(tool$walletsGetWalletTransactions);
 
   if (deps.dynamic) {
     registerDynamicTools(deps.logger, server, getClient, toolMap, scopes);

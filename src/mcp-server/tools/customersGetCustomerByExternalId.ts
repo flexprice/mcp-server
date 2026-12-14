@@ -19,7 +19,7 @@ export const tool$customersGetCustomerByExternalId: ToolDefinition<
 Use when resolving a customer by your app's id (e.g. from your user table). Ideal for integrations that key by external id.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get customer by external ID",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

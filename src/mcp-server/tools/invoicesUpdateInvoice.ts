@@ -17,8 +17,8 @@ export const tool$invoicesUpdateInvoice: ToolDefinition<typeof args> = {
 Use when updating invoice metadata or due date (e.g. PDF URL, net terms), or when recalculating this draft invoice's discount from its current standing coupon associations via apply_discount:true (idempotent, does not attach a new coupon). Allowed for invoices in draft or finalized status.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Update invoice",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

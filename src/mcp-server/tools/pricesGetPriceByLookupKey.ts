@@ -17,7 +17,7 @@ export const tool$pricesGetPriceByLookupKey: ToolDefinition<typeof args> = {
 Use when resolving a price by external id (e.g. from your catalog or CMS). Ideal for integrations.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get price by lookup key",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

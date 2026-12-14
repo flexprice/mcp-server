@@ -17,8 +17,8 @@ export const tool$pricesUpdatePrice: ToolDefinition<typeof args> = {
 Use when changing price configuration (e.g. amount, billing scheme, or metadata).`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Update price",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

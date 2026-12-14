@@ -18,8 +18,8 @@ export const tool$subscriptionsUpdateSubscription: ToolDefinition<typeof args> =
 Use when changing subscription details (e.g. quantity, billing anchor, or parent). Supports partial update; send "" to clear parent_subscription_id.`,
     scopes: ["write"],
     annotations: {
-      "title": "",
-      "destructiveHint": false,
+      "title": "Update subscription",
+      "destructiveHint": true,
       "idempotentHint": false,
       "openWorldHint": false,
       "readOnlyHint": false,

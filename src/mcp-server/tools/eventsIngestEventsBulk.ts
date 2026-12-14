@@ -17,7 +17,7 @@ export const tool$eventsIngestEventsBulk: ToolDefinition<typeof args> = {
 Use when batching usage events (e.g. backfill or high-volume ingestion). More efficient than single event calls; returns 202 when accepted.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Bulk ingest events",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

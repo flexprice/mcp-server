@@ -19,7 +19,7 @@ export const tool$invoicesGetCustomerInvoiceSummary: ToolDefinition<
 Use when showing a customer's invoice overview (e.g. billing portal or balance summary). Includes totals and multi-currency breakdown.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get customer invoice summary",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -17,13 +17,13 @@ export const tool$subscriptionsPreviewSubscriptionChange: ToolDefinition<
   description: `Preview subscription plan change
 
 Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Preview subscription plan change",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

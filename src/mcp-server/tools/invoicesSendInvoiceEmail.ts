@@ -17,8 +17,8 @@ export const tool$invoicesSendInvoiceEmail: ToolDefinition<typeof args> = {
 Use when you want Flexprice to email a finalized invoice to the customer, with a link to the hosted invoice and the PDF attached. Sends to the customer's email unless \`to\` is given. Returns the queued email; delivery happens in the background.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Email invoice to customer",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

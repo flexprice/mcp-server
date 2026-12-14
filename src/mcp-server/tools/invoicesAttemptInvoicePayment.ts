@@ -17,8 +17,8 @@ export const tool$invoicesAttemptInvoicePayment: ToolDefinition<typeof args> = {
 Use when paying an invoice with the customer's wallet balance (e.g. prepaid credits or balance applied at checkout).`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Attempt invoice payment",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

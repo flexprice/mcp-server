@@ -17,7 +17,7 @@ export const tool$plansUpdatePlan: ToolDefinition<typeof args> = {
 Use when changing plan details (e.g. name, interval, or metadata). Partial update supported.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Update plan",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

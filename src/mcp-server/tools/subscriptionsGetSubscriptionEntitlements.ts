@@ -19,7 +19,7 @@ export const tool$subscriptionsGetSubscriptionEntitlements: ToolDefinition<
 Use when checking what features or limits a subscription has (e.g. entitlement checks or feature gating). Optional feature_ids to filter.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get subscription entitlements",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

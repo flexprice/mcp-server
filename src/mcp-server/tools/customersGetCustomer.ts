@@ -17,7 +17,7 @@ export const tool$customersGetCustomer: ToolDefinition<typeof args> = {
 Use when you need to load a single customer (e.g. for a billing portal or to attach a subscription).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get customer",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

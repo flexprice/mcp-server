@@ -17,7 +17,7 @@ export const tool$invoicesFinalizeInvoice: ToolDefinition<typeof args> = {
 Use when locking an invoice for payment (e.g. after review). Once finalized, line items are locked; invoice can be paid or voided.`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Finalize invoice",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -15,13 +15,13 @@ export const tool$eventsGetUsageByMeter: ToolDefinition<typeof args> = {
   description: `Get usage by meter
 
 Use when showing usage for a specific meter (e.g. dashboard or overage check). Supports time range, filters, and grouping by customer or subscription.`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get usage by meter",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

@@ -18,8 +18,8 @@ export const tool$subscriptionsResumeSubscription: ToolDefinition<typeof args> =
 Use when a paused customer comes back. Resumes a paused subscription now without raising an invoice: its scheduled cancellation is removed and the period's invoice is billed at the period end.`,
     scopes: ["write"],
     annotations: {
-      "title": "",
-      "destructiveHint": false,
+      "title": "Resume subscription",
+      "destructiveHint": true,
       "idempotentHint": false,
       "openWorldHint": false,
       "readOnlyHint": false,

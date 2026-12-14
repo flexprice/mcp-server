@@ -4,13 +4,9 @@
 
 import * as z from "zod";
 
-export type DeleteEventsResponse = {
-  deleted_events?: number | undefined;
-  deleted_meter_usage_rows?: number | undefined;
-};
+export type DeleteEventsResponse = { request_id?: string | undefined };
 
 export const DeleteEventsResponse$zodSchema: z.ZodType<DeleteEventsResponse> = z
   .object({
-    deleted_events: z.int().optional(),
-    deleted_meter_usage_rows: z.int().optional(),
+    request_id: z.string().optional(),
   });

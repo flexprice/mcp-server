@@ -15,13 +15,13 @@ export const tool$plansQueryPlan: ToolDefinition<typeof args> = {
   description: `Query plans
 
 Use when listing or searching plans (e.g. plan picker or admin catalog). Returns a paginated list; supports filtering and sorting.`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Query plans",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

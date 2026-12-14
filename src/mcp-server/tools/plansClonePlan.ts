@@ -17,7 +17,7 @@ export const tool$plansClonePlan: ToolDefinition<typeof args> = {
 Clone an existing plan, copying its active prices, published entitlements, and published credit grants`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Clone a plan",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

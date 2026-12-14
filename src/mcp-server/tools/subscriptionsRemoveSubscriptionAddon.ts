@@ -20,7 +20,7 @@ Deprecated: use POST /subscriptions/{id}/modify/execute with type "addon" and ac
 Use when removing an add-on from a subscription (e.g. downgrade or opt-out).`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Remove addon from subscription",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

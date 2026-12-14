@@ -17,7 +17,7 @@ export const tool$customersUpdateCustomer: ToolDefinition<typeof args> = {
 Use when updating customer details (e.g. name, email, or metadata). Identify by id or external_customer_id.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Update customer",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

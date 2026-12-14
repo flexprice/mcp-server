@@ -16,13 +16,13 @@ export const tool$subscriptionsQuerySubscription: ToolDefinition<typeof args> =
     description: `Query subscriptions
 
 Use when listing or searching subscriptions (e.g. admin view or customer subscription list). Returns a paginated list; supports filtering by customer, plan, status.`,
-    scopes: ["write"],
+    scopes: ["read"],
     annotations: {
-      "title": "",
+      "title": "Query subscriptions",
       "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false,
-      "readOnlyHint": false,
+      "readOnlyHint": true,
     },
     args,
     tool: async (client, args, ctx) => {

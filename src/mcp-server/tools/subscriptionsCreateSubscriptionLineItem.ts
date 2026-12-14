@@ -19,8 +19,8 @@ export const tool$subscriptionsCreateSubscriptionLineItem: ToolDefinition<
 Use when adding a new charge or seat to a subscription (e.g. extra seat or one-time add). Supports price_id or inline price.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Create subscription line item",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

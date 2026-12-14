@@ -17,7 +17,7 @@ export const tool$subscriptionsGetSubscription: ToolDefinition<typeof args> = {
 Use when you need to load a single subscription (e.g. for a billing portal or to check status).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get subscription",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

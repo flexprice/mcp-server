@@ -17,7 +17,7 @@ export const tool$pricesDeletePrice: ToolDefinition<typeof args> = {
 Use when retiring a price (e.g. end-of-life or replacement). Optional effective date or cascade for subscriptions.`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Delete price",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

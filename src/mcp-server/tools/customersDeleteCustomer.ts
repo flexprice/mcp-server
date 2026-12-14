@@ -17,7 +17,7 @@ export const tool$customersDeleteCustomer: ToolDefinition<typeof args> = {
 Use when removing a customer (e.g. GDPR or churn). Returns 204 No Content on success.`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Delete customer",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

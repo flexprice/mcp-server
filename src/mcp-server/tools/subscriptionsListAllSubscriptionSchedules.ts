@@ -19,7 +19,7 @@ export const tool$subscriptionsListAllSubscriptionSchedules: ToolDefinition<
 Use when listing or searching scheduled changes across subscriptions (e.g. admin view). Returns schedules with optional filtering.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "List all subscription schedules",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

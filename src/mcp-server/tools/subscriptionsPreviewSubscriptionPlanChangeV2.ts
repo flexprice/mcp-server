@@ -19,7 +19,7 @@ export const tool$subscriptionsPreviewSubscriptionPlanChangeV2: ToolDefinition<
 Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Preview a plan change (v2, swap in place)",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

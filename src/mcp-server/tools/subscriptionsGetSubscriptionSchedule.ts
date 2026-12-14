@@ -19,7 +19,7 @@ export const tool$subscriptionsGetSubscriptionSchedule: ToolDefinition<
 Use when you need to load a single scheduled change (e.g. to show when a plan change or renewal takes effect).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get subscription schedule",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

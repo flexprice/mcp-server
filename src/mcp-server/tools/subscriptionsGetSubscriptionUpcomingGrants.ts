@@ -19,7 +19,7 @@ export const tool$subscriptionsGetSubscriptionUpcomingGrants: ToolDefinition<
 Use when showing upcoming or pending credits for a subscription (e.g. in a portal or for forecasting).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get upcoming credit grant applications",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

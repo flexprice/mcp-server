@@ -19,7 +19,7 @@ export const tool$pricesCreatePricesBulk: ToolDefinition<typeof args> = {
 Use when creating many prices at once (e.g. importing a catalog or setting up a plan with multiple tiers).`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Create prices in bulk",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

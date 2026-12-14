@@ -17,7 +17,7 @@ export const tool$plansDeletePlan: ToolDefinition<typeof args> = {
 Use when retiring a plan (e.g. end-of-life). Existing subscriptions may be affected. Returns 200 with success message.`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Delete plan",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -17,7 +17,7 @@ export const tool$pricesGetPrice: ToolDefinition<typeof args> = {
 Use when you need to load a single price (e.g. for display or editing). Response includes expanded meter and price unit when applicable.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get price",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

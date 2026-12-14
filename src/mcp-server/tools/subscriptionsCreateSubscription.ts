@@ -18,7 +18,7 @@ export const tool$subscriptionsCreateSubscription: ToolDefinition<typeof args> =
 Use when onboarding a customer to a plan or starting a new subscription. Ideal for draft subscriptions (activate later) or active from start.`,
     scopes: ["write"],
     annotations: {
-      "title": "",
+      "title": "Create subscription",
       "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false,

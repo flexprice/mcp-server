@@ -20,13 +20,13 @@ Source/property filters return the unfiltered usage charge for the same time ran
 When full quantity is zero, no proportional rate is defined; costs retain direct per-group/per-bucket pricing.
 Analytics are eventually consistent: concurrent ingestion or late events can make filtered allocations approximate across separate reads. These allocations are not an invoice preview.
 For non-additive meters such as MAX, quantities use the meter's aggregation, so individual group shares can change when filtering or grouping changes.`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get usage analytics",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

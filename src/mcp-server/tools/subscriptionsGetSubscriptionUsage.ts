@@ -17,13 +17,13 @@ export const tool$subscriptionsGetSubscriptionUsage: ToolDefinition<
   description: `Get usage by subscription
 
 Use when showing usage for a subscription (e.g. in a portal or for overage checks). Supports time range and filters.`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get usage by subscription",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

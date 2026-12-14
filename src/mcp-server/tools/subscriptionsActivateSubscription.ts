@@ -19,8 +19,8 @@ export const tool$subscriptionsActivateSubscription: ToolDefinition<
 Use when turning a draft subscription live (e.g. after collecting payment or completing setup). Once activated, billing and entitlements apply.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Activate draft subscription",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

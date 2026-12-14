@@ -15,13 +15,13 @@ export const tool$eventsGetUsageStatistics: ToolDefinition<typeof args> = {
   description: `Get usage statistics
 
 Use when building usage reports or dashboards across events. Supports filters and grouping; defaults to last 7 days if no range provided.`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get usage statistics",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

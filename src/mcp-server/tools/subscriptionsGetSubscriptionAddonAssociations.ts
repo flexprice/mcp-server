@@ -19,7 +19,7 @@ export const tool$subscriptionsGetSubscriptionAddonAssociations: ToolDefinition<
 Use when listing which add-ons are currently attached to a subscription (e.g. for display or editing).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get active addon associations",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

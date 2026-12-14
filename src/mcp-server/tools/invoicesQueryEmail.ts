@@ -17,7 +17,7 @@ export const tool$invoicesQueryEmail: ToolDefinition<typeof args> = {
 Use when reviewing emails sent to customers, for example every bounced email this month or every email to one customer. Filter by delivery status, trigger, customer, document and date. Newest first; paginated.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Search emails",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -9,26 +9,11 @@ import {
 } from "./deleteeventsresponse.js";
 import { ErrorResponse, ErrorResponse$zodSchema } from "./errorresponse.js";
 
-export type DeleteEventsResponseResult = DeleteEventsResponse | ErrorResponse;
+export type DeleteEventsResponseResponse = DeleteEventsResponse | ErrorResponse;
 
-export const DeleteEventsResponseResult$zodSchema: z.ZodType<
-  DeleteEventsResponseResult
+export const DeleteEventsResponseResponse$zodSchema: z.ZodType<
+  DeleteEventsResponseResponse
 > = z.union([
   DeleteEventsResponse$zodSchema,
   ErrorResponse$zodSchema,
 ]);
-
-export type DeleteEventsResponseResponse = {
-  Headers: { [k: string]: Array<string> };
-  Result: DeleteEventsResponse | ErrorResponse;
-};
-
-export const DeleteEventsResponseResponse$zodSchema: z.ZodType<
-  DeleteEventsResponseResponse
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.union([
-    DeleteEventsResponse$zodSchema,
-    ErrorResponse$zodSchema,
-  ]),
-});

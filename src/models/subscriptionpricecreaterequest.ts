@@ -40,6 +40,7 @@ export type SubscriptionPriceCreateRequest = {
   min_quantity?: number | undefined;
   price_unit_config?: PriceUnitConfig | undefined;
   price_unit_type: PriceUnitType;
+  product_id?: string | undefined;
   start_date?: string | undefined;
   tier_mode?: BillingTier | undefined;
   tiers?: Array<CreatePriceTier> | undefined;
@@ -67,6 +68,7 @@ export const SubscriptionPriceCreateRequest$zodSchema: z.ZodType<
   min_quantity: z.int().optional(),
   price_unit_config: PriceUnitConfig$zodSchema.optional(),
   price_unit_type: PriceUnitType$zodSchema,
+  product_id: z.string().optional(),
   start_date: z.iso.datetime({ offset: true }).optional(),
   tier_mode: BillingTier$zodSchema.optional(),
   tiers: z.array(CreatePriceTier$zodSchema).optional(),

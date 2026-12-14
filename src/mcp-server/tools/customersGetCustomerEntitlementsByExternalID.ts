@@ -19,7 +19,7 @@ export const tool$customersGetCustomerEntitlementsByExternalID: ToolDefinition<
 Use when checking entitlements by your app's customer id (e.g. feature gating at the edge). Supports optional filters (feature_ids, subscription_ids).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get customer entitlements by external ID",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

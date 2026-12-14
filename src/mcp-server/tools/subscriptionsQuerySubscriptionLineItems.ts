@@ -19,7 +19,7 @@ export const tool$subscriptionsQuerySubscriptionLineItems: ToolDefinition<
 List subscription line items with a JSON filter (subscription, customer, price, pagination, expand=prices, etc.).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Search subscription line items",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

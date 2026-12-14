@@ -17,7 +17,7 @@ export const tool$productsUpdateProduct: ToolDefinition<typeof args> = {
 Use when changing a product's name or description. The lookup key never changes.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Update product",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

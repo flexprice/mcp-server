@@ -9,6 +9,7 @@ export const Status = {
   Published: "published",
   Deleted: "deleted",
   Archived: "archived",
+  Suppressed: "suppressed",
 } as const;
 export type Status = OpenEnum<typeof Status>;
 
@@ -17,6 +18,7 @@ export const Status$zodSchema = z.union([
     "published",
     "deleted",
     "archived",
+    "suppressed",
   ]),
   z.string().transform(catchUnrecognizedEnum),
 ]);

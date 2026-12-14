@@ -17,8 +17,9 @@ export const tool$customersCreateCustomerPortalSession: ToolDefinition<
   description: `Create customer portal session
 
 Use when sending a customer to their self-serve billing portal (invoices, usage, payment methods). Returns a short-lived URL and token scoped to that customer.`,
+  scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Create customer portal session",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

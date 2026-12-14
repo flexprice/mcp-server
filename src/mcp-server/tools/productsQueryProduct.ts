@@ -17,7 +17,7 @@ export const tool$productsQueryProduct: ToolDefinition<typeof args> = {
 Use when searching products by ids, lookup keys, filters and sorts. Returns a paginated list.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Query products",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

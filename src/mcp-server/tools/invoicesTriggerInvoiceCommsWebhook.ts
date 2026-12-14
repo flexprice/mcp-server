@@ -19,8 +19,8 @@ export const tool$invoicesTriggerInvoiceCommsWebhook: ToolDefinition<
 Use when sending an invoice to the customer (e.g. trigger email or Slack). Payload includes full invoice details for your integration.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Trigger invoice communication webhook",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

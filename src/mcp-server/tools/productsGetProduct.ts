@@ -17,7 +17,7 @@ export const tool$productsGetProduct: ToolDefinition<typeof args> = {
 Use when you need to load a single product.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get product",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

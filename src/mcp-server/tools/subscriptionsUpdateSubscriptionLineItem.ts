@@ -19,8 +19,8 @@ export const tool$subscriptionsUpdateSubscriptionLineItem: ToolDefinition<
 Use when changing a subscription line item (e.g. quantity or price). Implemented by ending the current line and creating a new one for clean billing.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Update subscription line item",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

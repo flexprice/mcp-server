@@ -19,7 +19,7 @@ export const tool$subscriptionsGetSubscriptionLineItemHistory: ToolDefinition<
 Use when you need every version of a subscription line item, oldest first. Pass the ID of any version; the same timeline is returned. Versions cancelled before they started are left out unless requested directly.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get subscription line item history",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

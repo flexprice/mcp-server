@@ -17,7 +17,7 @@ export const tool$productsCreateProduct: ToolDefinition<typeof args> = {
 Use when defining a reusable commercial identity for what you sell. Prices can reference it through product_id.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Create product",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

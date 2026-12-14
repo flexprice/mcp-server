@@ -17,7 +17,7 @@ export const tool$productsDeleteProduct: ToolDefinition<typeof args> = {
 Use when retiring a product. Fails while any published price references it.`,
   scopes: ["delete"],
   annotations: {
-    "title": "",
+    "title": "Delete product",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

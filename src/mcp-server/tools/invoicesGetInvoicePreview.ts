@@ -17,13 +17,13 @@ export const tool$invoicesGetInvoicePreview: ToolDefinition<typeof args> = {
   description: `Get invoice preview
 
 Use when showing a customer what they will be charged (e.g. preview before checkout or plan change). No invoice is created.`,
-  scopes: ["write"],
+  scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get invoice preview",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
-    "readOnlyHint": false,
+    "readOnlyHint": true,
   },
   args,
   tool: async (client, args, ctx) => {

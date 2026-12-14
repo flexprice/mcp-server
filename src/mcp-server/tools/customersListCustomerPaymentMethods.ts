@@ -19,7 +19,7 @@ export const tool$customersListCustomerPaymentMethods: ToolDefinition<
 Use when you need a customer's saved payment methods across every connected gateway, including whether each can be auto-charged. Only gateways that can list saved methods are included.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "List customer payment methods",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

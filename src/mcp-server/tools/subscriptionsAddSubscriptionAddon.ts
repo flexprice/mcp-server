@@ -20,8 +20,8 @@ Deprecated: use POST /subscriptions/{id}/modify/execute with type "addon" and ac
 Use when adding an optional product or add-on to an existing subscription (e.g. extra storage or support tier).`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Add addon to subscription",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

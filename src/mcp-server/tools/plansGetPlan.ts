@@ -17,7 +17,7 @@ export const tool$plansGetPlan: ToolDefinition<typeof args> = {
 Use when you need to load a single plan (e.g. for display or to create a subscription).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get plan",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

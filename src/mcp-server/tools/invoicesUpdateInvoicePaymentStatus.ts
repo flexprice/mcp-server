@@ -19,8 +19,8 @@ export const tool$invoicesUpdateInvoicePaymentStatus: ToolDefinition<
 Use when reconciling payment status from an external gateway or manual entry (e.g. mark paid after bank confirmation).`,
   scopes: ["write"],
   annotations: {
-    "title": "",
-    "destructiveHint": false,
+    "title": "Update invoice payment status",
+    "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,
     "readOnlyHint": false,

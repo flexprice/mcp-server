@@ -18,8 +18,8 @@ export const tool$subscriptionsCancelSubscription: ToolDefinition<typeof args> =
 Use when a customer churns or downgrades. Supports immediate or end-of-period cancellation and proration. Ideal for self-serve or support-driven cancellations.`,
     scopes: ["write"],
     annotations: {
-      "title": "",
-      "destructiveHint": false,
+      "title": "Cancel subscription",
+      "destructiveHint": true,
       "idempotentHint": false,
       "openWorldHint": false,
       "readOnlyHint": false,

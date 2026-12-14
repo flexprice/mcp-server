@@ -17,7 +17,7 @@ export const tool$eventsGetEvent: ToolDefinition<typeof args> = {
 Use when debugging a specific event (e.g. why it failed or how it was aggregated). Reads the meter-usage pipeline; includes processing status and step-by-step debug tracker when unprocessed. Uses ?id= query param because event IDs can contain "/".`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get event",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

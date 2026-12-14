@@ -19,7 +19,7 @@ export const tool$customersGetCustomerEntitlements: ToolDefinition<
 Use when checking what a customer can access (e.g. feature gating or usage limits). Supports optional filters (feature_ids, subscription_ids).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get customer entitlements",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

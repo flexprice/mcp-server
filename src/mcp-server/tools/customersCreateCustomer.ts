@@ -17,7 +17,7 @@ export const tool$customersCreateCustomer: ToolDefinition<typeof args> = {
 Use when onboarding a new billing customer (e.g. sign-up or CRM sync). Ideal for linking via external_customer_id to your app's user id.`,
   scopes: ["write"],
   annotations: {
-    "title": "",
+    "title": "Create customer",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

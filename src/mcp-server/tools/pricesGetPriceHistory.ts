@@ -17,7 +17,7 @@ export const tool$pricesGetPriceHistory: ToolDefinition<typeof args> = {
 Use when you need every version of a plan price, oldest first. Pass the ID of any version; the same timeline is returned.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get price history",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -19,7 +19,7 @@ export const tool$customersGetSubscriptionsForCustomer: ToolDefinition<
 Returns all subscriptions for a customer looked up by external_id, with line-item meters and entitlements attached (no pagination).`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get subscriptions for customer by external ID",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

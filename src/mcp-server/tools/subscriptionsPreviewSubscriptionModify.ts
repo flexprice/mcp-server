@@ -20,7 +20,7 @@ Preview the impact of a mid-cycle subscription modification (inheritance, line i
 Type "quantity_change" is deprecated: use "line_item_change".`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Preview subscription modification",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

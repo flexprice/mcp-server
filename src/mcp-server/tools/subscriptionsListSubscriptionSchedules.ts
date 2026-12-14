@@ -19,7 +19,7 @@ export const tool$subscriptionsListSubscriptionSchedules: ToolDefinition<
 Use when listing scheduled changes for a subscription (e.g. upcoming plan change or renewal). Returns all schedules for that subscription.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "List subscription schedules",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

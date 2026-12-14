@@ -19,7 +19,7 @@ export const tool$customersGetCustomerUsageSummary: ToolDefinition<
 Use when showing a customer's usage (e.g. portal or overage alerts). Identify by customer_id or customer_lookup_key; supports filters.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "Get customer usage summary",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

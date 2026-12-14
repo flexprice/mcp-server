@@ -17,7 +17,7 @@ export const tool$productsListProducts: ToolDefinition<typeof args> = {
 Use when listing products. Returns a paginated list.`,
   scopes: ["read"],
   annotations: {
-    "title": "",
+    "title": "List products",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,
