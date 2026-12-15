@@ -8,6 +8,7 @@ export type GetEventsRequest = {
   end_time?: string | undefined;
   event_id?: string | undefined;
   event_name?: string | undefined;
+  excluded_property_filters?: { [k: string]: Array<string> } | undefined;
   external_customer_id?: string | undefined;
   iter_first_key?: string | undefined;
   iter_last_key?: string | undefined;
@@ -31,6 +32,10 @@ export const GetEventsRequest$zodSchema: z.ZodType<GetEventsRequest> = z.object(
     event_name: z.string().optional().describe(
       "Event name / Unique identifier for the event in your system",
     ),
+    excluded_property_filters: z.record(z.string(), z.array(z.string()))
+      .optional().describe(
+        "Skip events matching any listed value on any of these properties. Missing properties pass.",
+      ),
     external_customer_id: z.string().optional().describe(
       "Customer ID in your system that was sent with the event",
     ),

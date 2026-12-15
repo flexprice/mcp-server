@@ -5,11 +5,15 @@
 import * as z from "zod";
 
 export type MeterFilter = {
+  exclude?: boolean | undefined;
   key?: string | undefined;
   values?: Array<string> | undefined;
 };
 
 export const MeterFilter$zodSchema: z.ZodType<MeterFilter> = z.object({
+  exclude: z.boolean().optional().describe(
+    "Exclude skips this meter when the property matches any listed value.\nMissing properties pass exclusions. By default, every filter must match.",
+  ),
   key: z.string().optional().describe(
     "Key is the key for the filter from $event.properties\nCurrently we support only first level keys in the properties and not nested keys",
   ),
