@@ -53,6 +53,7 @@ export type InvoiceLineItemResponse = {
   price_unit_amount?: string | undefined;
   price_unit_id?: string | undefined;
   quantity?: string | undefined;
+  quantity_display?: string | undefined;
   status?: Status | undefined;
   subscription_id?: string | undefined;
   subscription_line_item_id?: string | undefined;
@@ -113,6 +114,7 @@ export const InvoiceLineItemResponse$zodSchema: z.ZodType<
   price_unit_amount: z.string().optional(),
   price_unit_id: z.string().optional(),
   quantity: z.string().optional(),
+  quantity_display: z.string().optional(),
   status: Status$zodSchema.optional(),
   subscription_id: z.string().optional(),
   subscription_line_item_id: z.string().optional().describe(

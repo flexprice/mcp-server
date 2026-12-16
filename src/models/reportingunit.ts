@@ -12,7 +12,7 @@ export type ReportingUnit = {
 
 export const ReportingUnit$zodSchema: z.ZodType<ReportingUnit> = z.object({
   conversion_rate: z.string().optional().describe(
-    "Multiplier: reporting_unit_value = unit_value * conversion_rate; must be > 0",
+    "Base units per reporting unit. Must be positive.",
   ),
   unit_plural: z.string().optional().describe(
     "Display unit label, plural (e.g. \"seconds\")",

@@ -10,6 +10,7 @@ export type UsageBreakdownItem = {
   grouped_by?: { [k: string]: string } | undefined;
   percentage?: string | undefined;
   usage?: string | undefined;
+  usage_display?: string | undefined;
 };
 
 export const UsageBreakdownItem$zodSchema: z.ZodType<UsageBreakdownItem> = z
@@ -29,4 +30,5 @@ export const UsageBreakdownItem$zodSchema: z.ZodType<UsageBreakdownItem> = z
     usage: z.string().optional().describe(
       "usage is the total usage amount from this group (optional, for additional context)",
     ),
+    usage_display: z.string().optional(),
   });

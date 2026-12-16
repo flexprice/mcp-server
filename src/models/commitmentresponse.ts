@@ -65,6 +65,7 @@ export type CommitmentResponse = {
   on_early_termination?: CommitmentEarlyTermination | undefined;
   overage_price_id?: string | undefined;
   priority?: number | undefined;
+  product_id?: string | undefined;
   scope_entity_id?: string | undefined;
   scope_entity_type?: CommitmentScopeType | undefined;
   start_date?: string | undefined;
@@ -111,6 +112,7 @@ export const CommitmentResponse$zodSchema: z.ZodType<CommitmentResponse> = z
     on_early_termination: CommitmentEarlyTermination$zodSchema.optional(),
     overage_price_id: z.string().optional(),
     priority: z.int().optional(),
+    product_id: z.string().optional(),
     scope_entity_id: z.string().optional(),
     scope_entity_type: CommitmentScopeType$zodSchema.optional(),
     start_date: z.iso.datetime({ offset: true }).optional(),

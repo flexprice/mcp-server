@@ -46,6 +46,7 @@ export type CreateCommitmentRequest = {
   name: string;
   overage_price?: CommitmentPriceInput | undefined;
   priority?: number | undefined;
+  product_id?: string | undefined;
   scope: CommitmentScopeInput;
   start_date: string;
   subscription_id?: string | undefined;
@@ -75,6 +76,7 @@ export const CreateCommitmentRequest$zodSchema: z.ZodType<
   name: z.string(),
   overage_price: CommitmentPriceInput$zodSchema.optional(),
   priority: z.int().optional(),
+  product_id: z.string().optional(),
   scope: CommitmentScopeInput$zodSchema,
   start_date: z.iso.datetime({ offset: true }).describe(
     "StartDate and EndDate within a second after a billing period edge are taken as that edge.",
