@@ -7,12 +7,18 @@ import {
   PlanChangeScheduleDetails,
   PlanChangeScheduleDetails$zodSchema,
 } from "./planchangescheduledetails.js";
+import {
+  SubModifyMarkupParams,
+  SubModifyMarkupParams$zodSchema,
+} from "./submodifymarkupparams.js";
 
 export type ConfigurationDetails = {
+  markup_change?: SubModifyMarkupParams | undefined;
   plan_change?: PlanChangeScheduleDetails | undefined;
 };
 
 export const ConfigurationDetails$zodSchema: z.ZodType<ConfigurationDetails> = z
   .object({
+    markup_change: SubModifyMarkupParams$zodSchema.optional(),
     plan_change: PlanChangeScheduleDetails$zodSchema.optional(),
   });

@@ -31,6 +31,7 @@ export type SubscriptionChangeV2Request = {
   change_at?: ScheduleType | undefined;
   entity_policies?: SubscriptionChangeEntityPolicies | undefined;
   idempotency_key?: string | undefined;
+  include_price_ids?: Array<string> | undefined;
   metadata?: { [k: string]: string } | undefined;
   on_conflict_policies?: SubscriptionChangeConflictPolicies | undefined;
   proration_behavior: ProrationBehavior;
@@ -45,6 +46,9 @@ export const SubscriptionChangeV2Request$zodSchema: z.ZodType<
   change_at: ScheduleType$zodSchema.optional(),
   entity_policies: SubscriptionChangeEntityPolicies$zodSchema.optional(),
   idempotency_key: z.string().optional(),
+  include_price_ids: z.array(z.string()).optional().describe(
+    "IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.\nOmitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.\n[]: none. A list: only those IDs. A deferred change checks the list again when it takes effect and\nfails if a listed price has since ended.",
+  ),
   metadata: z.record(z.string(), z.string()).optional(),
   on_conflict_policies: SubscriptionChangeConflictPolicies$zodSchema.optional(),
   proration_behavior: ProrationBehavior$zodSchema,

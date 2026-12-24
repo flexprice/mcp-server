@@ -29,7 +29,10 @@ import { Result } from "../types/fp.js";
  * Execute subscription plan change
  *
  * @remarks
+ * Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
  * Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
+ *
+ * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export function subscriptionsExecuteSubscriptionChange(
   client$: FlexpriceCore,

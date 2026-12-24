@@ -6,7 +6,10 @@ import * as z from "zod";
 import { PointBucket, PointBucket$zodSchema } from "./pointbucket.js";
 
 export type UsageAnalyticPoint = {
+  allocated_commitment_cost?: string | undefined;
   buckets?: Array<PointBucket> | undefined;
+  committed_amount?: string | undefined;
+  committed_quantity?: string | undefined;
   computed_commitment_utilized_amount?: string | undefined;
   computed_commitment_utilized_quantity?: string | undefined;
   computed_overage_amount?: string | undefined;
@@ -18,14 +21,21 @@ export type UsageAnalyticPoint = {
   event_count?: number | undefined;
   subtotal?: string | undefined;
   timestamp?: string | undefined;
+  unused_amount?: string | undefined;
+  unused_quantity?: string | undefined;
   usage?: string | undefined;
 };
 
 export const UsageAnalyticPoint$zodSchema: z.ZodType<UsageAnalyticPoint> = z
   .object({
+    allocated_commitment_cost: z.string().optional().describe(
+      "AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.",
+    ),
     buckets: z.array(PointBucket$zodSchema).optional().describe(
       "Buckets lists every commitment bucket this (possibly rolled-up) window\noverlaps — only populated when BreakdownBucket=true and the line item has\nCommitmentTimeBuckets. A coarse window can overlap more than one bucket, and\nonly partially, so this is a list. Empty when the window touches no bucket.\nIt is an informational HINT only: the point's single cost/computed_* totals\nmix all overlapped buckets and out-of-bucket time and CANNOT be split per\nbucket — read bucket_summaries for exact per-bucket cost.",
     ),
+    committed_amount: z.string().optional(),
+    committed_quantity: z.string().optional(),
     computed_commitment_utilized_amount: z.string().optional().describe(
       "Commitment breakdown (only populated for windowed commitments)",
     ),
@@ -45,5 +55,7 @@ export const UsageAnalyticPoint$zodSchema: z.ZodType<UsageAnalyticPoint> = z
     ),
     subtotal: z.string().optional(),
     timestamp: z.string().optional(),
+    unused_amount: z.string().optional(),
+    unused_quantity: z.string().optional(),
     usage: z.string().optional(),
   });

@@ -16,6 +16,7 @@ export const tool$subscriptionsPreviewSubscriptionChange: ToolDefinition<
   name: "preview-subscription-change",
   description: `Preview subscription plan change
 
+Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).`,
   scopes: ["read"],
   annotations: {

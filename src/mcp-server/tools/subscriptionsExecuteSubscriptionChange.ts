@@ -16,6 +16,7 @@ export const tool$subscriptionsExecuteSubscriptionChange: ToolDefinition<
   name: "execute-subscription-change",
   description: `Execute subscription plan change
 
+Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.`,
   scopes: ["write"],
   annotations: {

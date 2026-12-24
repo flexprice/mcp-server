@@ -59,6 +59,10 @@ import {
   SubscriptionPhaseResponse$zodSchema,
 } from "./subscriptionphaseresponse.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$zodSchema,
+} from "./subscriptionpricingmode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$zodSchema,
 } from "./subscriptionstatus.js";
@@ -150,6 +154,7 @@ export type SubscriptionResponse = {
   line_item_grouping?: LineItemGrouping | undefined;
   line_items?: Array<SubscriptionSubscriptionLineItem> | undefined;
   lookup_key?: string | undefined;
+  markup_percent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   overage_factor?: string | undefined;
   parent_subscription_id?: string | undefined;
@@ -162,6 +167,7 @@ export type SubscriptionResponse = {
   phases?: Array<SubscriptionPhaseResponse> | undefined;
   plan?: PlanResponse | undefined;
   plan_id?: string | undefined;
+  pricing_mode?: SubscriptionPricingMode | undefined;
   proration_behavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   start_date?: string | undefined;
@@ -265,6 +271,9 @@ export const SubscriptionResponse$zodSchema: z.ZodType<SubscriptionResponse> = z
     lookup_key: z.string().optional().describe(
       "LookupKey is the key used to lookup the subscription in our system",
     ),
+    markup_percent: z.string().optional().describe(
+      "MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup.",
+    ),
     metadata: z.record(z.string(), z.string()).optional(),
     overage_factor: z.string().optional().describe(
       "OverageFactor is a multiplier applied to usage beyond the commitment amount",
@@ -291,6 +300,7 @@ export const SubscriptionResponse$zodSchema: z.ZodType<SubscriptionResponse> = z
     plan_id: z.string().optional().describe(
       "PlanID is the identifier for the plan in our system",
     ),
+    pricing_mode: SubscriptionPricingMode$zodSchema.optional(),
     proration_behavior: ProrationBehavior$zodSchema.optional(),
     settings: SettingsOverride$zodSchema.optional(),
     start_date: z.iso.datetime({ offset: true }).optional().describe(

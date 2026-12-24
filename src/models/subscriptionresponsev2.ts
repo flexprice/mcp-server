@@ -51,6 +51,10 @@ import {
   SubscriptionPhaseResponse$zodSchema,
 } from "./subscriptionphaseresponse.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$zodSchema,
+} from "./subscriptionpricingmode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$zodSchema,
 } from "./subscriptionstatus.js";
@@ -135,6 +139,7 @@ export type SubscriptionResponseV2 = {
   line_item_grouping?: LineItemGrouping | undefined;
   line_items?: Array<SubscriptionLineItemResponse> | undefined;
   lookup_key?: string | undefined;
+  markup_percent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   overage_factor?: string | undefined;
   parent_subscription_id?: string | undefined;
@@ -148,6 +153,7 @@ export type SubscriptionResponseV2 = {
   plan?: PlanResponse | undefined;
   plan_id?: string | undefined;
   plan_prices_out_of_sync?: boolean | undefined;
+  pricing_mode?: SubscriptionPricingMode | undefined;
   proration_behavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   start_date?: string | undefined;
@@ -249,6 +255,9 @@ export const SubscriptionResponseV2$zodSchema: z.ZodType<
   lookup_key: z.string().optional().describe(
     "LookupKey is the key used to lookup the subscription in our system",
   ),
+  markup_percent: z.string().optional().describe(
+    "MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup.",
+  ),
   metadata: z.record(z.string(), z.string()).optional(),
   overage_factor: z.string().optional().describe(
     "OverageFactor is a multiplier applied to usage beyond the commitment amount",
@@ -280,6 +289,7 @@ export const SubscriptionResponseV2$zodSchema: z.ZodType<
   plan_prices_out_of_sync: z.boolean().optional().describe(
     "PlanPricesOutOfSync is true when the subscription's synced_price_sequence\nis behind the plan's current max prices.sequence — i.e. plan-price\nchanges have not yet been reconciled into this subscription's line items.",
   ),
+  pricing_mode: SubscriptionPricingMode$zodSchema.optional(),
   proration_behavior: ProrationBehavior$zodSchema.optional(),
   settings: SettingsOverride$zodSchema.optional(),
   start_date: z.iso.datetime({ offset: true }).optional().describe(

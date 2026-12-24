@@ -16,6 +16,10 @@ import {
   PriceJSONBTransformQuantity,
   PriceJSONBTransformQuantity$zodSchema,
 } from "./pricejsonbtransformquantity.js";
+import {
+  PriceOverrideSource,
+  PriceOverrideSource$zodSchema,
+} from "./priceoverridesource.js";
 import { PricePriceTier, PricePriceTier$zodSchema } from "./pricepricetier.js";
 import { PriceType, PriceType$zodSchema } from "./pricetype.js";
 import { PriceUnitType, PriceUnitType$zodSchema } from "./priceunittype.js";
@@ -48,6 +52,8 @@ export type PricePrice = {
   metadata?: { [k: string]: string } | undefined;
   meter_id?: string | undefined;
   min_quantity?: string | null | undefined;
+  overridden_price_id?: string | undefined;
+  override_source?: PriceOverrideSource | undefined;
   parent_price_id?: string | undefined;
   price_unit?: string | undefined;
   price_unit_amount?: string | undefined;
@@ -122,6 +128,10 @@ export const PricePrice$zodSchema: z.ZodType<PricePrice> = z.object({
   min_quantity: z.string().nullable().optional().describe(
     "MinQuantity is the minimum quantity of the price",
   ),
+  overridden_price_id: z.string().optional().describe(
+    "OverriddenPriceID is the plan or add-on price version this subscription price's amounts are computed\nfrom. Set only when override_source is MARKUP.",
+  ),
+  override_source: PriceOverrideSource$zodSchema.optional(),
   parent_price_id: z.string().optional().describe(
     "ParentPriceID references the root price (always set for price lineage tracking)",
   ),

@@ -14,7 +14,7 @@ export const tool$subscriptionsExecuteSubscriptionPlanChangeV2: ToolDefinition<
   typeof args
 > = {
   name: "execute-subscription-plan-change-v2",
-  description: `Execute a plan change (v2, swap in place)
+  description: `Execute a plan change
 
 Change a subscription's plan in place. Subscription id, billing anchor and period bounds are preserved; line items are sliced and settled in one transaction.
 
@@ -27,7 +27,7 @@ Only one plan change may be pending per subscription. By default (on_conflict_po
 Set on_conflict_policies.on_pending_schedule to 'supersede' to replace the queued change instead: the pending schedule is cancelled and this request applied in the same transaction, so both land or neither does. The cancelled schedule ids are returned in superseded_schedules, and preview reports the same list without writing.`,
   scopes: ["write"],
   annotations: {
-    "title": "Execute a plan change (v2, swap in place)",
+    "title": "Execute a plan change",
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false,

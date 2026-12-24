@@ -29,6 +29,10 @@ import {
   SubModifyLineItemChangeRequest$zodSchema,
 } from "./submodifylineitemchangerequest.js";
 import {
+  SubModifyMarkupParams,
+  SubModifyMarkupParams$zodSchema,
+} from "./submodifymarkupparams.js";
+import {
   SubModifyQuantityChangeRequest,
   SubModifyQuantityChangeRequest$zodSchema,
 } from "./submodifyquantitychangerequest.js";
@@ -53,6 +57,7 @@ export type ExecuteSubscriptionModifyRequest = {
   grouped_invoicing_params?: SubModifyGroupedInvoicingParams | undefined;
   inheritance_params?: SubModifyInheritanceRequest | undefined;
   line_item_change_params?: SubModifyLineItemChangeRequest | undefined;
+  markup_params?: SubModifyMarkupParams | undefined;
   quantity_change_params?: SubModifyQuantityChangeRequest | undefined;
   tax_params?: SubModifyTaxParams | undefined;
   trial_end_params?: SubModifyTrialEndRequest | undefined;
@@ -70,6 +75,7 @@ export const ExecuteSubscriptionModifyRequest$zodSchema: z.ZodType<
     .optional(),
   inheritance_params: SubModifyInheritanceRequest$zodSchema.optional(),
   line_item_change_params: SubModifyLineItemChangeRequest$zodSchema.optional(),
+  markup_params: SubModifyMarkupParams$zodSchema.optional(),
   quantity_change_params: SubModifyQuantityChangeRequest$zodSchema.optional(),
   tax_params: SubModifyTaxParams$zodSchema.optional(),
   trial_end_params: SubModifyTrialEndRequest$zodSchema.optional(),

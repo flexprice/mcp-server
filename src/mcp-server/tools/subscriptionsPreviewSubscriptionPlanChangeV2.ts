@@ -14,12 +14,12 @@ export const tool$subscriptionsPreviewSubscriptionPlanChangeV2: ToolDefinition<
   typeof args
 > = {
   name: "preview-subscription-plan-change-v2",
-  description: `Preview a plan change (v2, swap in place)
+  description: `Preview a plan change
 
 Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.`,
   scopes: ["read"],
   annotations: {
-    "title": "Preview a plan change (v2, swap in place)",
+    "title": "Preview a plan change",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false,

@@ -26,7 +26,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Preview a plan change (v2, swap in place)
+ * Preview a plan change
  *
  * @remarks
  * Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.

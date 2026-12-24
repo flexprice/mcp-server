@@ -14,6 +14,7 @@ export const SubscriptionModifyType = {
   Tax: "tax",
   Addon: "addon",
   LineItemChange: "line_item_change",
+  Markup: "markup",
 } as const;
 export type SubscriptionModifyType = ClosedEnum<typeof SubscriptionModifyType>;
 
@@ -26,4 +27,5 @@ export const SubscriptionModifyType$zodSchema = z.enum([
   "tax",
   "addon",
   "line_item_change",
+  "markup",
 ]);

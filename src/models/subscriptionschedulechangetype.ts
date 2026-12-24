@@ -6,6 +6,7 @@ import * as z from "zod";
 import { ClosedEnum } from "../types/enums.js";
 
 export const SubscriptionScheduleChangeType = {
+  MarkupChange: "markup_change",
   PlanChange: "plan_change",
   Cancellation: "cancellation",
 } as const;
@@ -14,6 +15,7 @@ export type SubscriptionScheduleChangeType = ClosedEnum<
 >;
 
 export const SubscriptionScheduleChangeType$zodSchema = z.enum([
+  "markup_change",
   "plan_change",
   "cancellation",
 ]);

@@ -19,6 +19,9 @@ import {
 export type SubscriptionModifyResponse = {
   changed_resources?: ChangedResources | undefined;
   checkout_session?: CheckoutSessionResponse | undefined;
+  is_scheduled?: boolean | undefined;
+  schedule_id?: string | undefined;
+  scheduled_at?: string | undefined;
   subscription?: SubscriptionResponse | undefined;
 };
 
@@ -27,5 +30,8 @@ export const SubscriptionModifyResponse$zodSchema: z.ZodType<
 > = z.object({
   changed_resources: ChangedResources$zodSchema.optional(),
   checkout_session: CheckoutSessionResponse$zodSchema.optional(),
+  is_scheduled: z.boolean().optional(),
+  schedule_id: z.string().optional(),
+  scheduled_at: z.iso.datetime({ offset: true }).optional(),
   subscription: SubscriptionResponse$zodSchema.optional(),
 });

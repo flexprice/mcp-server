@@ -9,6 +9,7 @@ export const SystemEntityType = {
   Feature: "feature",
   Customer: "customer",
   Plan: "plan",
+  Addon: "addon",
   Subscription: "subscription",
   Invoice: "invoice",
   Payment: "payment",
@@ -25,6 +26,7 @@ export const SystemEntityType = {
   Commitment: "commitment",
   BillingTerm: "billing_term",
   BillingInstalment: "billing_instalment",
+  WorkflowRun: "workflow_run",
 } as const;
 export type SystemEntityType = ClosedEnum<typeof SystemEntityType>;
 
@@ -32,6 +34,7 @@ export const SystemEntityType$zodSchema = z.enum([
   "feature",
   "customer",
   "plan",
+  "addon",
   "subscription",
   "invoice",
   "payment",
@@ -48,4 +51,5 @@ export const SystemEntityType$zodSchema = z.enum([
   "commitment",
   "billing_term",
   "billing_instalment",
+  "workflow_run",
 ]);

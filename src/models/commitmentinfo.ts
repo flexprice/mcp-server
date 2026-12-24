@@ -7,7 +7,10 @@ import { BillingPeriod, BillingPeriod$zodSchema } from "./billingperiod.js";
 import { CommitmentType, CommitmentType$zodSchema } from "./commitmenttype.js";
 
 export type CommitmentInfo = {
+  allocated_commitment_cost?: string | undefined;
   amount?: string | undefined;
+  committed_amount?: string | undefined;
+  committed_quantity?: string | undefined;
   computed_commitment_utilized_amount?: string | undefined;
   computed_commitment_utilized_quantity?: string | undefined;
   computed_overage_amount?: string | undefined;
@@ -20,12 +23,19 @@ export type CommitmentInfo = {
   quantity?: string | undefined;
   true_up_enabled?: boolean | undefined;
   type?: CommitmentType | undefined;
+  unused_amount?: string | undefined;
+  unused_quantity?: string | undefined;
 };
 
 export const CommitmentInfo$zodSchema: z.ZodType<CommitmentInfo> = z.object({
+  allocated_commitment_cost: z.string().optional().describe(
+    "AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.",
+  ),
   amount: z.string().optional().describe(
     "Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2).",
   ),
+  committed_amount: z.string().optional(),
+  committed_quantity: z.string().optional(),
   computed_commitment_utilized_amount: z.string().optional(),
   computed_commitment_utilized_quantity: z.string().optional().describe(
     "Usage units behind the computed amounts: usage a billing-terms commitment covers counts as utilized at no\ncharge, and a quantity commitment's true-up counts its unused units.",
@@ -44,4 +54,6 @@ export const CommitmentInfo$zodSchema: z.ZodType<CommitmentInfo> = z.object({
   ),
   true_up_enabled: z.boolean().optional(),
   type: CommitmentType$zodSchema.optional(),
+  unused_amount: z.string().optional(),
+  unused_quantity: z.string().optional(),
 });
